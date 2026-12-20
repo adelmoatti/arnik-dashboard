@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="آرنیک" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f2f4f7" />
+  <title>داشبورد مالی و شمارش معکوس آرنیک</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-size='84' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%D8%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f4f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-text: #065f46;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-text: #92400e;
+      --red: #e11d48;
+      --red-soft: #fff1f2;
+      --red-text: #9f1239;
+      --slate-soft: #f1f5f9;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --tabbar-h: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', Tahoma, sans-serif;
+      font-feature-settings: "tnum";
+      line-height: 1.5;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(5, 150, 105, 0.06), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.06), transparent 42%),
+        var(--bg);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 22px);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      background: rgba(242, 244, 247, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #059669 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .header-btn:active {
+      transform: scale(0.96);
+    }
+
+    .header-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 14px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Summary Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stats-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+    }
+
+    .stat-value.emerald { color: var(--emerald); }
+    .stat-value.red { color: var(--red); }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.blue { color: var(--primary); }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-sheet {
+      background: #0f766e;
+      color: #ffffff;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-soft {
+      background: var(--red-soft);
+      color: var(--red-text);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 9px;
+    }
+
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* ETF Card */
+    .etf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .etf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .etf-card.status-buy { border-right: 4px solid var(--emerald); }
+    .etf-card.status-sell { border-right: 4px solid var(--red); }
+    .etf-card.status-hold { border-right: 4px solid #cbd5e1; }
+
+    .etf-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .etf-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .etf-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .etf-avatar.gold {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+
+    .etf-avatar.equity {
+      background: var(--primary-soft);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+
+    .etf-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .etf-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .type-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .type-pill.gold { background: var(--amber-soft); color: var(--amber-text); }
+    .type-pill.equity { background: var(--primary-soft); color: #1d4ed8; }
+
+    .bubble-readout {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .bubble-val {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .bubble-val.buy { color: var(--emerald); }
+    .bubble-val.sell { color: var(--red); }
+    .bubble-val.hold { color: var(--text-secondary); }
+
+    .bubble-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      direction: rtl;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 11px;
+    }
+
+    .status-badge.buy { background: var(--emerald-soft); color: var(--emerald-text); }
+    .status-badge.sell { background: var(--red-soft); color: var(--red-text); }
+    .status-badge.hold { background: var(--slate-soft); color: var(--text-secondary); }
+
+    .etf-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field-mini {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field-mini:focus-within {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .field-mini label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .field-mini input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0;
+      outline: none;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .etf-formula-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+      text-align: center;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .form-control.ltr {
+      direction: ltr;
+      text-align: right;
+    }
+
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--slate-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 11px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active.expense {
+      background: #fff;
+      color: var(--red);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn.active.income {
+      background: #fff;
+      color: var(--emerald);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Positions & Transactions list */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .list-row {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-row-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .list-row-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .list-row-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .list-row-right {
+      text-align: left;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .amount-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .amount-text.plus { color: var(--emerald); }
+    .amount-text.minus { color: var(--red); }
+
+    .mini-alert {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .mini-alert.red { background: var(--red-soft); color: var(--red-text); }
+    .mini-alert.amber { background: var(--amber-soft); color: var(--amber-text); }
+    .mini-alert.green { background: var(--emerald-soft); color: var(--emerald-text); }
+
+    .icon-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-del-btn:hover, .icon-del-btn:active {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 13px;
+      margin-top: 8px;
+    }
+
+    /* Progress Bars */
+    .budget-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .budget-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .budget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .budget-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .budget-nums {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--slate-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+
+    .progress-fill.safe { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .progress-fill.goal { background: linear-gradient(90deg, #059669, #10b981); }
+    .progress-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .progress-fill.danger { background: linear-gradient(90deg, #be123c, #e11d48); }
+
+    .budget-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Red line cards */
+    .redline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .redline-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .redline-card.ok { border-color: rgba(5, 150, 105, 0.3); background: #f8fffa; }
+    .redline-card.breach { border-color: rgba(225, 29, 72, 0.45); background: #fff5f7; }
+
+    .redline-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .redline-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .redline-input-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .redline-input-row input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: right;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .redline-unit {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Countdown Hero */
+    .hero-countdown {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #065f46 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-countdown::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
+      top: -60px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-date-chip {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      color: #ffffff;
+    }
+
+    .countdown-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .countdown-days {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #6ee7b7;
+    }
+
+    .countdown-unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .countdown-clock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .clock-cell {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .clock-num {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .clock-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hero-progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #6ee7b7);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Checklist */
+    .check-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .check-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .check-group-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--slate-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-row.done {
+      background: var(--emerald-soft);
+      border-color: rgba(5, 150, 105, 0.22);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .check-row.done .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .check-box svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.15s ease;
+    }
+
+    .check-row.done .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .check-row.done .check-text {
+      text-decoration: line-through;
+      color: var(--emerald-text);
+      opacity: 0.85;
+    }
+
+    .add-task-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Tab Bar */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: calc(var(--tabbar-h) + var(--safe-bottom));
+      padding: 8px 14px calc(10px + var(--safe-bottom));
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 40;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tab-btn span {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 18px 18px calc(18px + var(--safe-bottom));
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .modal-sheet h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 13px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 390px) {
+      .etf-inputs { grid-template-columns: 1fr 1fr; }
+      .etf-inputs .field-mini:last-child { grid-column: 1 / -1; }
+      .redline-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stats-row.cols-3 { grid-template-columns: 1fr 1fr; }
+      .stats-row.cols-3 .stat-box:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">آ</div>
+        <div class="brand-text">
+          <h1>داشبورد مالی آرنیک</h1>
+          <p id="headerSubtitle">به‌روزرسانی پایه: ۲۹ آذر ۱۴۰۵</p>
+        </div>
+      </div>
+      <button type="button" class="header-btn" id="openInstallBtn" aria-label="راهنمای نصب روی آیفون">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <path d="m8 7 4-4 4 4"></path>
+          <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
+        </svg>
+        نصب روی آیفون
+      </button>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: ETFs & BUBBLE -->
+      <section id="tab-etf" class="tab-panel active" role="tabpanel" aria-label="صندوق‌ها">
+        <div class="stats-row cols-3">
+          <div class="stat-box">
+            <span class="stat-label">فرصت خرید</span>
+            <span class="stat-value emerald" id="etfBuyCount">۴</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">هشدار فروش</span>
+            <span class="stat-value red" id="etfSellCount">۰</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">عادی / صبر</span>
+            <span class="stat-value blue" id="etfHoldCount">۱</span>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <a href="https://docs.google.com/spreadsheets/d/1aDZaLvsPtGMN2hfq_XJphRSkTA-M2AjaLrl4gsCYLJ4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="btn btn-sheet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M8 13h8"></path>
+              <path d="M8 17h8"></path>
+            </svg>
+            باز کردن گوگل‌شیت زنده
+          </a>
+          <button type="button" class="btn btn-soft" id="resetEtfBtn" title="بازنشانی قیمت‌ها به پیش‌فرض ۲۹ آذر ۱۴۰۵">
+            بازنشانی
+          </button>
+        </div>
+
+        <div class="chips" id="etfFilterChips">
+          <button type="button" class="chip active" data-filter="all">همه صندوق‌ها (۵)</button>
+          <button type="button" class="chip" data-filter="gold">طلا (۲)</button>
+          <button type="button" class="chip" data-filter="equity">سهامی (۳)</button>
+        </div>
+
+        <div class="etf-list" id="etfList"></div>
+
+        <p class="etf-formula-note">
+          فرمول حباب: [(آخرین قیمت − NAV ابطال) ÷ NAV ابطال] × ۱۰۰ · اعداد به ریال، قابل ویرایش سریع
+        </p>
+
+        <!-- Open Buy Positions -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">موقعیت‌های خرید باز من</h2>
+            <span class="section-sub" id="posCountLabel">۰ موقعیت</span>
+          </div>
+
+          <form id="positionForm" class="form-grid">
+            <div class="form-group">
+              <label for="posSymbol">نماد صندوق</label>
+              <select id="posSymbol" class="form-control">
+                <option value="ayar">عیار (طلا)</option>
+                <option value="kahroba">کهربا (طلا)</option>
+                <option value="asas">آساس (سهامی)</option>
+                <option value="atlas">اطلس (سهامی)</option>
+                <option value="aghigh">عقیق (سهامی)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="posPrice">قیمت خرید (ریال)</label>
+              <input id="posPrice" type="number" inputmode="numeric" min="1" class="form-control ltr" placeholder="مثلاً 654200" required />
+            </div>
+            <div class="form-group">
+              <label for="posUnits">تعداد واحد</label>
+              <input id="posUnits" type="number" inputmode="numeric" min="1" class="form-control ltr" placeholder="مثلاً 100" required />
+            </div>
+            <div class="form-group">
+              <label for="posDate">تاریخ خرید</label>
+              <input id="posDate" type="text" class="form-control" value="۱۴۰۵/۰۹/۲۹" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">ثبت موقعیت خرید جدید</button>
+            </div>
+          </form>
+
+          <div id="positionsContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FINANCE & BUDGET -->
+      <section id="tab-budget" class="tab-panel" role="tabpanel" aria-label="مالی و بودجه">
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">کل هزینه ثبت‌شده</span>
+            <span class="stat-value red" id="totalExpenseVal">۰ م‌ت</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">درآمد غیرحقوق</span>
+            <span class="stat-value emerald" id="totalIncomeVal">۰ م‌ت</span>
+          </div>
+        </div>
+
+        <!-- Caps & Red Lines -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">سقف‌ها و اهداف مالی</h2>
+            <span class="section-sub">میلیون تومان</span>
+          </div>
+          <div id="budgetBarsContainer"></div>
+
+          <div class="redline-grid" id="redlineContainer"></div>
+        </div>
+
+        <!-- Quick Transaction Form -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">ثبت سریع تراکنش</h2>
+            <span class="section-sub">ذخیره خودکار در گوشی</span>
+          </div>
+
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active expense" data-type="expense" id="typeExpenseBtn">هزینه</button>
+            <button type="button" class="seg-btn" data-type="income" id="typeIncomeBtn">درآمد</button>
+          </div>
+
+          <form id="txForm" class="form-grid">
+            <div class="form-group">
+              <label for="txAmount">مبلغ (میلیون تومان)</label>
+              <input id="txAmount" type="number" step="0.01" inputmode="decimal" min="0.01" class="form-control ltr" placeholder="مثلاً 12.5" required />
+            </div>
+            <div class="form-group">
+              <label for="txDate">تاریخ</label>
+              <input id="txDate" type="text" class="form-control" value="۱۴۰۵/۰۹/۲۹" required />
+            </div>
+            <div class="form-group full">
+              <label for="txTitle">عنوان</label>
+              <input id="txTitle" type="text" class="form-control" placeholder="مثلاً خرید کفش شب چله نیکا" required />
+            </div>
+            <div class="form-group full">
+              <label for="txCategory">دسته‌بندی</label>
+              <select id="txCategory" class="form-control">
+                <option value="شب چله">شب چله (سقف ۵۴ میلیون)</option>
+                <option value="ولنتاین">ولنتاین (سقف ۲۰ میلیون)</option>
+                <option value="مهمانی تولد">مهمانی تولد (سقف ۲۰۰ میلیون)</option>
+                <option value="درآمد غیرحقوق">درآمد غیرحقوق (هدف ۵۰۰ میلیون)</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-emerald">ثبت تراکنش</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">تراکنش‌های ثبت‌شده</h2>
+            <span class="section-sub" id="txCountLabel">۰ مورد</span>
+          </div>
+          <div class="chips" id="txFilterChips">
+            <button type="button" class="chip active" data-tx-filter="all">همه</button>
+            <button type="button" class="chip" data-tx-filter="expense">هزینه‌ها</button>
+            <button type="button" class="chip" data-tx-filter="income">درآمدها</button>
+          </div>
+          <div id="txListContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ARNIK CHECKLIST & COUNTDOWN -->
+      <section id="tab-checklist" class="tab-panel" role="tabpanel" aria-label="چک‌لیست آرنیک">
+        <!-- Live Countdown Hero -->
+        <div class="hero-countdown">
+          <div class="hero-eyebrow">
+            <span>شمارش معکوس تا تولد آرنیک</span>
+            <span class="hero-date-chip">۲۱ اسفند ۱۴۰۵ · 12 Mar 2027</span>
+          </div>
+          <div class="countdown-main" id="countdownMain">
+            <span class="countdown-days" id="cdDays">--</span>
+            <span class="countdown-unit">روز باقی‌مانده</span>
+          </div>
+          <div class="countdown-clock" id="countdownClock">
+            <div class="clock-cell">
+              <span class="clock-num" id="cdHours">--</span>
+              <span class="clock-lbl">ساعت</span>
+            </div>
+            <div class="clock-cell">
+              <span class="clock-num" id="cdMinutes">--</span>
+              <span class="clock-lbl">دقیقه</span>
+            </div>
+            <div class="clock-cell">
+              <span class="clock-num" id="cdSeconds">--</span>
+              <span class="clock-lbl">ثانیه</span>
+            </div>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-track">
+              <div class="hero-progress-fill" id="cdProgressFill" style="width: 0%;"></div>
+            </div>
+            <div class="hero-progress-meta">
+              <span>پیشرفت کل چک‌لیست</span>
+              <span id="heroChecklistPct">۰٪ (۰ از ۱۵)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Quick Add -->
+        <div class="chips" id="checkFilterChips">
+          <button type="button" class="chip active" data-check-filter="all">همه موارد</button>
+          <button type="button" class="chip" data-check-filter="pending">باقی‌مانده</button>
+          <button type="button" class="chip" data-check-filter="done">انجام‌شده</button>
+        </div>
+
+        <div id="checklistGroupsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+        <!-- Add custom checklist item -->
+        <div class="card">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2 class="section-title">افزودن مورد دلخواه</h2>
+          </div>
+          <form id="addCheckForm" class="form-grid">
+            <div class="form-group">
+              <label for="newCheckGroup">گروه</label>
+              <select id="newCheckGroup" class="form-control">
+                <option value="finance">مالی</option>
+                <option value="shopping">خریدها و مناسبت‌ها</option>
+                <option value="home">منزل و بیمارستان</option>
+                <option value="postbirth">پس از تولد و عید</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newCheckTitle">عنوان کار</label>
+              <input id="newCheckTitle" type="text" class="form-control" placeholder="مثلاً هماهنگی عکاسی نوزادی" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">افزودن به چک‌لیست</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom iOS Tab Bar -->
+    <nav class="tab-bar" role="tablist" aria-label="ناوبری اصلی">
+      <button type="button" class="tab-btn active" data-tab="etf" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"></path>
+          <path d="m19 9-5 5-4-4-3 3"></path>
+        </svg>
+        <span>صندوق‌ها</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="budget" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <path d="M2 10h20"></path>
+          <path d="M6 15h4"></path>
+        </svg>
+        <span>مالی و بودجه</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="checklist" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 11 3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>چک‌لیست آرنیک</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="modal-handle"></div>
+      <h3 id="installTitle">نصب روی صفحه اصلی آیفون (Safari)</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">
+        برای استفاده تمام‌صفحه و مثل اپلیکیشن واقعی، این ۳ مرحله ساده را در مرورگر <strong>Safari</strong> انجام دهید:
+      </p>
+      <ol class="step-list">
+        <li>
+          <span class="step-num">۱</span>
+          <span>این صفحه را در <strong>Safari</strong> آیفون باز کنید و روی دکمه <strong>Share</strong> (مربع با فلش رو به بالا در پایین صفحه) بزنید.</span>
+        </li>
+        <li>
+          <span class="step-num">۲</span>
+          <span>در منوی بازشده به پایین اسکرول کنید و گزینه <strong>Add to Home Screen</strong> را انتخاب نمایید.</span>
+        </li>
+        <li>
+          <span class="step-num">۳</span>
+          <span>نام را «آرنیک» بگذارید و روی <strong>Add</strong> بزنید. آیکون داشبورد به صفحه اصلی اضافه می‌شود.</span>
+        </li>
+      </ol>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="closeInstallBtn">متوجه شدم</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-backdrop" id="resetModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal-handle"></div>
+      <h3 id="resetTitle">بازنشانی قیمت صندوق‌ها</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);">
+        آیا قیمت آخرین معامله، پایانی و NAV ابطال ۵ صندوق به مقادیر پیش‌فرض امروز (۲۹ آذر ۱۴۰۵) بازگردانده شود؟
+      </p>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-soft" style="flex:1;" id="cancelResetBtn">انصراف</button>
+        <button type="button" class="btn" style="flex:1;background:var(--red);color:#fff;" id="confirmResetBtn">بازنشانی</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'arnik_dashboard_v1';
+      const TARGET_BIRTH_ISO = '2027-03-12T00:00:00'; // 21 Esfand 1405 / 12 March 2027
+
+      const DEFAULT_ETFS = [
+        { id: 'ayar', name: 'عیار', short: 'ع', type: 'gold', typeLabel: 'طلا', last: 654200, close: 655234, nav: 662175 },
+        { id: 'kahroba', name: 'کهربا', short: 'ک', type: 'gold', typeLabel: 'طلا', last: 227600, close: 228390, nav: 232830 },
+        { id: 'asas', name: 'آساس', short: 'آ', type: 'equity', typeLabel: 'سهامی', last: 180380, close: 180684, nav: 180580 },
+        { id: 'atlas', name: 'اطلس', short: 'ط', type: 'equity', typeLabel: 'سهامی', last: 244401, close: 244873, nav: 238918 },
+        { id: 'aghigh', name: 'عقیق', short: 'ق', type: 'equity', typeLabel: 'سهامی', last: 50505, close: 50661, nav: 50690 }
+      ];
+
+      const CHECKLIST_GROUPS = [
+        { id: 'finance', title: 'مالی', emoji: '💼' },
+        { id: 'shopping', title: 'خریدها و مناسبت‌ها', emoji: '🛍️' },
+        { id: 'home', title: 'منزل و بیمارستان', emoji: '🏥' },
+        { id: 'postbirth', title: 'پس از تولد و عید', emoji: '🎉' }
+      ];
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', group: 'finance', text: 'دریافت ۵۰۰ میلیون درآمد غیرحقوق', done: false },
+        { id: 'c2', group: 'finance', text: 'فروش ۳,۰۰۰ دلار و حفظ ۳,۶۰۰ دلار اضطراری', done: false },
+        { id: 'c3', group: 'finance', text: 'استعلام بیمه تکمیلی زایمان', done: false },
+        { id: 'c4', group: 'finance', text: 'حساب جدا برای تنخواه احتیاط (~۳۵ میلیون)', done: false },
+
+        { id: 'c5', group: 'shopping', text: 'کفش شب چله نیکا (سقف ۵۴ میلیون)', done: false },
+        { id: 'c6', group: 'shopping', text: 'سرویس طلای نیکا (~۱.۲ میلیارد)', done: false },
+        { id: 'c7', group: 'shopping', text: 'لوستر اتاق آرنیک و ساک زایمان (۱۵ میلیون)', done: false },
+        { id: 'c8', group: 'shopping', text: 'تکمیل پوشک پریما (سایزهای میانی)', done: false },
+        { id: 'c9', group: 'shopping', text: 'هدیه ولنتاین (سقف ۲۰ میلیون)', done: false },
+
+        { id: 'c10', group: 'home', text: 'نظافت ۲×۵ میلیون', done: false },
+        { id: 'c11', group: 'home', text: 'نقدینگی بیمارستان (۵۰ میلیون)', done: false },
+        { id: 'c12', group: 'home', text: 'گوسفند قربانی (~۳۰ میلیون)', done: false },
+
+        { id: 'c13', group: 'postbirth', text: 'پذیرایی یک‌هفته‌ای', done: false },
+        { id: 'c14', group: 'postbirth', text: 'مهمانی تولد (سقف ۲۰۰ میلیون)', done: false },
+        { id: 'c15', group: 'postbirth', text: 'هزینه‌های عید و سفر اراک', done: false }
+      ];
+
+      const BUDGET_CAPS = [
+        { key: 'شب چله', label: 'کفش شب چله نیکا', limit: 54, mode: 'cap' },
+        { key: 'ولنتاین', label: 'هدیه ولنتاین', limit: 20, mode: 'cap' },
+        { key: 'مهمانی تولد', label: 'مهمانی تولد', limit: 200, mode: 'cap' },
+        { key: 'درآمد غیرحقوق', label: 'درآمد غیرحقوق', limit: 500, mode: 'goal' }
+      ];
+
+      function defaultState() {
+        return {
+          etfs: JSON.parse(JSON.stringify(DEFAULT_ETFS)),
+          positions: [],
+          transactions: [],
+          reserves: {
+            usdTotal: 6600,
+            usdEmergency: 3600,
+            depositMillion: 3000,
+            depositMinMillion: 3000
+          },
+          checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+          ui: {
+            activeTab: 'etf',
+            etfFilter: 'all',
+            txType: 'expense',
+            txFilter: 'all',
+            checkFilter: 'all',
+            lastUpdated: '۲۹ آذر ۱۴۰۵'
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            etfs: Array.isArray(parsed.etfs) && parsed.etfs.length ? parsed.etfs : base.etfs,
+            positions: Array.isArray(parsed.positions) ? parsed.positions : [],
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            reserves: Object.assign({}, base.reserves, parsed.reserves || {}),
+            checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : base.checklist,
+            ui: Object.assign({}, base.ui, parsed.ui || {})
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or sandbox errors gracefully
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+      let countdownTimer = null;
+
+      // Helpers
+      function toFaDigits(value) {
+        const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(value).replace(/\d/g, d => fa[Number(d)]);
+      }
+
+      function fmtNum(num, maxDec) {
+        if (!Number.isFinite(num)) return '۰';
+        const formatted = new Intl.NumberFormat('en-US', {
+          maximumFractionDigits: typeof maxDec === 'number' ? maxDec : 0
+        }).format(num);
+        return toFaDigits(formatted);
+      }
+
+      function fmtSignedPct(num) {
+        if (!Number.isFinite(num)) return '0.00%';
+        const sign = num > 0 ? '+' : '';
+        return sign + num.toFixed(2) + '%';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function calcBubble(etf) {
+        const last = Number(etf.last);
+        const nav = Number(etf.nav);
+        if (!Number.isFinite(last) || !Number.isFinite(nav) || nav <= 0) return 0;
+        return ((last - nav) / nav) * 100;
+      }
+
+      function getBubbleStatus(etf, bubble) {
+        if (bubble > 4) {
+          return { key: 'sell', label: '🔴 هشدار فروش / حباب بالا' };
+        }
+        if (etf.type === 'gold' && bubble < 1.5) {
+          return { key: 'buy', label: '🟢 فرصت خرید طلا' };
+        }
+        if (etf.type === 'equity' && bubble < 1) {
+          return { key: 'buy', label: '🟢 فرصت خرید سهامی' };
+        }
+        return { key: 'hold', label: '⚪ عادی / صبر' };
+      }
+
+      // Tab Switching
+      function switchTab(tabId) {
+        state.ui.activeTab = tabId;
+        saveState();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + tabId);
+        });
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tabId;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Render Tab 1: ETFs
+      function renderEtfSummary() {
+        let buy = 0, sell = 0, hold = 0;
+        state.etfs.forEach(etf => {
+          const status = getBubbleStatus(etf, calcBubble(etf));
+          if (status.key === 'buy') buy++;
+          else if (status.key === 'sell') sell++;
+          else hold++;
+        });
+        document.getElementById('etfBuyCount').textContent = toFaDigits(buy);
+        document.getElementById('etfSellCount').textContent = toFaDigits(sell);
+        document.getElementById('etfHoldCount').textContent = toFaDigits(hold);
+        document.getElementById('headerSubtitle').textContent = 'آخرین ویرایش: ' + (state.ui.lastUpdated || '۲۹ آذر ۱۴۰۵');
+      }
+
+      function renderEtfList() {
+        renderEtfSummary();
+        const container = document.getElementById('etfList');
+        const filter = state.ui.etfFilter || 'all';
+        const filtered = state.etfs.filter(e => filter === 'all' || e.type === filter);
+
+        container.innerHTML = filtered.map(etf => {
+          const bubble = calcBubble(etf);
+          const status = getBubbleStatus(etf, bubble);
+          return `
+            <article class="etf-card status-${status.key}" data-etf-id="${etf.id}">
+              <div class="etf-top">
+                <div class="etf-identity">
+                  <div class="etf-avatar ${etf.type}">${escapeHtml(etf.short)}</div>
+                  <div>
+                    <div class="etf-name-row">
+                      <span class="etf-name">${escapeHtml(etf.name)}</span>
+                      <span class="type-pill ${etf.type}">${escapeHtml(etf.typeLabel)}</span>
+                    </div>
+                    <span class="section-sub">پایانی: ${fmtNum(Number(etf.close))} ریال</span>
+                  </div>
+                </div>
+                <div class="bubble-readout">
+                  <span class="bubble-val ${status.key}" data-bubble-for="${etf.id}">${fmtSignedPct(bubble)}</span>
+                  <span class="bubble-lbl">حباب زنده</span>
+                </div>
+              </div>
+              <div class="status-badge ${status.key}" data-badge-for="${etf.id}">${status.label}</div>
+              <div class="etf-inputs">
+                <div class="field-mini">
+                  <label for="in-last-${etf.id}">آخرین قیمت</label>
+                  <input id="in-last-${etf.id}" type="number" inputmode="numeric" data-etf-field="last" data-etf-id="${etf.id}" value="${etf.last}" />
+                </div>
+                <div class="field-mini">
+                  <label for="in-close-${etf.id}">قیمت پایانی</label>
+                  <input id="in-close-${etf.id}" type="number" inputmode="numeric" data-etf-field="close" data-etf-id="${etf.id}" value="${etf.close}" />
+                </div>
+                <div class="field-mini">
+                  <label for="in-nav-${etf.id}">NAV ابطال</label>
+                  <input id="in-nav-${etf.id}" type="number" inputmode="numeric" data-etf-field="nav" data-etf-id="${etf.id}" value="${etf.nav}" />
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind quick inline edits without losing focus
+        container.querySelectorAll('input[data-etf-field]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const id = inp.dataset.etfId;
+            const field = inp.dataset.etfField;
+            const val = parseFloat(inp.value);
+            const etf = state.etfs.find(e => e.id === id);
+            if (!etf || !Number.isFinite(val) || val < 0) return;
+            etf[field] = val;
+            state.ui.lastUpdated = 'ویرایش دستی';
+            saveState();
+
+            const bubble = calcBubble(etf);
+            const status = getBubbleStatus(etf, bubble);
+            const card = container.querySelector(`.etf-card[data-etf-id="${id}"]`);
+            if (card) {
+              card.className = `etf-card status-${status.key}`;
+              const bVal = card.querySelector(`[data-bubble-for="${id}"]`);
+              if (bVal) {
+                bVal.textContent = fmtSignedPct(bubble);
+                bVal.className = `bubble-val ${status.key}`;
+              }
+              const badge = card.querySelector(`[data-badge-for="${id}"]`);
+              if (badge) {
+                badge.textContent = status.label;
+                badge.className = `status-badge ${status.key}`;
+              }
+              if (field === 'close') {
+                const sub = card.querySelector('.section-sub');
+                if (sub) sub.textContent = `پایانی: ${fmtNum(val)} ریال`;
+              }
+            }
+            renderEtfSummary();
+            renderPositions();
+          });
+        });
+
+        document.querySelectorAll('#etfFilterChips .chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.filter === filter);
+        });
+      }
+
+      function renderPositions() {
+        const container = document.getElementById('positionsContainer');
+        document.getElementById('posCountLabel').textContent = toFaDigits(state.positions.length) + ' موقعیت';
+
+        if (!state.positions.length) {
+          container.innerHTML = `<div class="empty-state">هنوز خریدی ثبت نکرده‌اید. با فرم بالا موقعیت جدید اضافه کنید تا سود/زیان و هشدار فروش محاسبه شود.</div>`;
+          return;
+        }
+
+        container.innerHTML = `<div class="item-list">` + state.positions.map(pos => {
+          const etf = state.etfs.find(e => e.id === pos.symbol) || { name: pos.symbol, last: pos.buyPrice, nav: pos.buyPrice, type: 'gold' };
+          const currentPrice = Number(etf.last) || 0;
+          const buyPrice = Number(pos.buyPrice) || 1;
+          const units = Number(pos.units) || 0;
+          const pnlPct = ((currentPrice - buyPrice) / buyPrice) * 100;
+          const pnlAbsRial = (currentPrice - buyPrice) * units;
+          const bubble = calcBubble(etf);
+
+          let alertHtml = '';
+          if (bubble > 4) {
+            alertHtml = `<span class="mini-alert red">🔴 هشدار فروش: حباب ${fmtSignedPct(bubble)}</span>`;
+          } else if (pnlPct >= 15) {
+            alertHtml = `<span class="mini-alert amber">🟡 پیشنهاد بررسی تثبیت سود</span>`;
+          }
+
+          return `
+            <div class="list-row">
+              <div class="list-row-info">
+                <div class="list-row-title">
+                  <span>${escapeHtml(etf.name)}</span>
+                  <span class="type-pill ${etf.type}">${fmtNum(units)} واحد</span>
+                </div>
+                <div class="list-row-meta">خرید: ${fmtNum(buyPrice)} ریال · ${escapeHtml(pos.date)}</div>
+                ${alertHtml}
+              </div>
+              <div class="list-row-right">
+                <span class="amount-text ${pnlPct >= 0 ? 'plus' : 'minus'}">${fmtSignedPct(pnlPct)}</span>
+                <span class="list-row-meta">${pnlAbsRial >= 0 ? '+' : ''}${fmtNum(Math.round(pnlAbsRial / 10))} تومان</span>
+                <button type="button" class="icon-del-btn" data-del-pos="${pos.id}" title="حذف موقعیت" aria-label="حذف موقعیت">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"></path>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+
+        container.querySelectorAll('[data-del-pos]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delPos;
+            state.positions = state.positions.filter(p => p.id !== id);
+            saveState();
+            renderPositions();
+            showToast('موقعیت حذف شد');
+          });
+        });
+      }
+
+      // Render Tab 2: Finance & Budget
+      function renderBudget() {
+        const totalExpense = state.transactions
+          .filter(t => t.type === 'expense')
+          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+        const totalIncome = state.transactions
+          .filter(t => t.type === 'income' && t.category === 'درآمد غیرحقوق')
+          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+        const allIncome = state.transactions
+          .filter(t => t.type === 'income')
+          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+        document.getElementById('totalExpenseVal').textContent = fmtNum(totalExpense, 2) + ' م‌ت';
+        document.getElementById('totalIncomeVal').textContent = fmtNum(allIncome, 2) + ' م‌ت';
+
+        const barsEl = document.getElementById('budgetBarsContainer');
+        barsEl.innerHTML = BUDGET_CAPS.map(item => {
+          const val = item.mode === 'goal'
+            ? totalIncome
+            : state.transactions
+                .filter(t => t.type === 'expense' && t.category === item.key)
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const pct = item.limit > 0 ? (val / item.limit) * 100 : 0;
+          const clamped = Math.min(100, Math.max(0, pct));
+
+          let fillClass = item.mode === 'goal' ? 'goal' : 'safe';
+          let note = '';
+          if (item.mode === 'goal') {
+            note = pct >= 100 ? '✅ هدف محقق شد!' : `باقی‌مانده تا هدف: ${fmtNum(Math.max(0, item.limit - val), 1)} م‌ت`;
+          } else {
+            if (pct >= 100) {
+              fillClass = 'danger';
+              note = `🔴 ${fmtNum(val - item.limit, 1)} م‌ت فراتر از سقف!`;
+            } else if (pct >= 75) {
+              fillClass = 'warn';
+              note = `⚠️ نزدیک به سقف (باقی‌مانده: ${fmtNum(item.limit - val, 1)} م‌ت)`;
+            } else {
+              note = `باقی‌مانده: ${fmtNum(item.limit - val, 1)} م‌ت`;
+            }
+          }
+
+          return `
+            <div class="budget-item">
+              <div class="budget-top">
+                <span class="budget-name">${escapeHtml(item.label)}</span>
+                <span class="budget-nums">${fmtNum(val, 1)} / ${fmtNum(item.limit)} م‌ت</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${fillClass}" style="width:${clamped.toFixed(1)}%"></div>
+              </div>
+              <div class="budget-foot">
+                <span>${note}</span>
+                <span>${toFaDigits(Math.round(pct))}٪</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Red lines
+        const usdTotal = Number(state.reserves.usdTotal) || 0;
+        const usdEmergency = Number(state.reserves.usdEmergency) || 3600;
+        const usdSellable = Math.max(0, usdTotal - usdEmergency);
+        const usdSafe = usdTotal >= usdEmergency;
+
+        const dep = Number(state.reserves.depositMillion) || 0;
+        const depMin = Number(state.reserves.depositMinMillion) || 3000;
+        const depSafe = dep >= depMin;
+
+        const redEl = document.getElementById('redlineContainer');
+        redEl.innerHTML = `
+          <div class="redline-card ${usdSafe ? 'ok' : 'breach'}">
+            <div class="redline-title">💵 دلار اضطراری</div>
+            <div class="redline-sub">حفظ حداقل ۳,۶۰۰ دلار · قابل فروش: <strong>${fmtNum(usdSellable)}</strong> دلار</div>
+            <div class="redline-input-row">
+              <input type="number" inputmode="numeric" id="usdTotalInput" value="${usdTotal}" min="0" />
+              <span class="redline-unit">دلار کل</span>
+            </div>
+            <span class="mini-alert ${usdSafe ? 'green' : 'red'}">${usdSafe ? '🟢 خط قرمز حفظ شده' : '🔴 کمتر از ۳,۶۰۰ دلار!'}</span>
+          </div>
+          <div class="redline-card ${depSafe ? 'ok' : 'breach'}">
+            <div class="redline-title">🏦 سپرده خط قرمز</div>
+            <div class="redline-sub">حفظ حداقل ۳ میلیارد تومان (۳,۰۰۰ م‌ت)</div>
+            <div class="redline-input-row">
+              <input type="number" inputmode="decimal" id="depositInput" value="${dep}" min="0" />
+              <span class="redline-unit">م‌ت</span>
+            </div>
+            <span class="mini-alert ${depSafe ? 'green' : 'red'}">${depSafe ? '🟢 خط قرمز حفظ شده' : '🔴 زیر ۳ میلیارد تومان!'}</span>
+          </div>
+        `;
+
+        document.getElementById('usdTotalInput').addEventListener('change', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!Number.isFinite(v) || v < 0) return;
+          state.reserves.usdTotal = v;
+          saveState();
+          renderBudget();
+          showToast('موجودی دلار به‌روزرسانی شد');
+        });
+
+        document.getElementById('depositInput').addEventListener('change', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!Number.isFinite(v) || v < 0) return;
+          state.reserves.depositMillion = v;
+          saveState();
+          renderBudget();
+          showToast('سپرده خط قرمز به‌روزرسانی شد');
+        });
+
+        renderTransactions();
+      }
+
+      function renderTransactions() {
+        const container = document.getElementById('txListContainer');
+        const filter = state.ui.txFilter || 'all';
+        const list = state.transactions.filter(t => filter === 'all' || t.type === filter);
+
+        document.getElementById('txCountLabel').textContent = toFaDigits(list.length) + ' مورد';
+        document.querySelectorAll('#txFilterChips .chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.txFilter === filter);
+        });
+
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-state">تراکنشی در این نما ثبت نشده است.</div>`;
+          return;
+        }
+
+        container.innerHTML = `<div class="item-list">` + list.map(tx => {
+          const isIncome = tx.type === 'income';
+          return `
+            <div class="list-row">
+              <div class="list-row-info">
+                <div class="list-row-title">${escapeHtml(tx.title)}</div>
+                <div class="list-row-meta">${escapeHtml(tx.category)} · ${escapeHtml(tx.date)}</div>
+              </div>
+              <div class="list-row-right">
+                <span class="amount-text ${isIncome ? 'plus' : 'minus'}">${isIncome ? '+' : '−'}${fmtNum(Number(tx.amount), 2)} م‌ت</span>
+                <button type="button" class="icon-del-btn" data-del-tx="${tx.id}" title="حذف تراکنش" aria-label="حذف تراکنش">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"></path>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+
+        container.querySelectorAll('[data-del-tx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delTx;
+            state.transactions = state.transactions.filter(t => t.id !== id);
+            saveState();
+            renderBudget();
+            showToast('تراکنش حذف شد');
+          });
+        });
+      }
+
+      // Render Tab 3: Countdown & Checklist
+      function updateCountdown() {
+        const now = Date.now();
+        const target = new Date(TARGET_BIRTH_ISO).getTime();
+        const diff = target - now;
+
+        const daysEl = document.getElementById('cdDays');
+        const hrsEl = document.getElementById('cdHours');
+        const minEl = document.getElementById('cdMinutes');
+        const secEl = document.getElementById('cdSeconds');
+        const mainEl = document.getElementById('countdownMain');
+
+        if (diff <= 0) {
+          mainEl.innerHTML = `<span class="countdown-unit" style="font-size:24px;color:#6ee7b7;">🎉 تولد آرنیک مبارک!</span>`;
+          hrsEl.textContent = '00';
+          minEl.textContent = '00';
+          secEl.textContent = '00';
+          return;
+        }
+
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        if (daysEl) daysEl.textContent = toFaDigits(days);
+        if (hrsEl) hrsEl.textContent = String(hours).padStart(2, '0');
+        if (minEl) minEl.textContent = String(minutes).padStart(2, '0');
+        if (secEl) secEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      function renderChecklist() {
+        const total = state.checklist.length;
+        const doneCount = state.checklist.filter(i => i.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById('cdProgressFill').style.width = pct + '%';
+        document.getElementById('heroChecklistPct').textContent =
+          `${toFaDigits(pct)}٪ (${toFaDigits(doneCount)} از ${toFaDigits(total)})`;
+
+        const filter = state.ui.checkFilter || 'all';
+        document.querySelectorAll('#checkFilterChips .chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.checkFilter === filter);
+        });
+
+        const container = document.getElementById('checklistGroupsContainer');
+        container.innerHTML = CHECKLIST_GROUPS.map(grp => {
+          const allItems = state.checklist.filter(i => i.group === grp.id);
+          const grpDone = allItems.filter(i => i.done).length;
+          const visible = allItems.filter(i => {
+            if (filter === 'pending') return !i.done;
+            if (filter === 'done') return i.done;
+            return true;
+          });
+
+          if (!visible.length && filter !== 'all') return '';
+
+          return `
+            <div class="check-group">
+              <div class="check-group-head">
+                <h3 class="check-group-title"><span>${grp.emoji}</span><span>${escapeHtml(grp.title)}</span></h3>
+                <span class="check-group-count">${toFaDigits(grpDone)} / ${toFaDigits(allItems.length)}</span>
+              </div>
+              <div class="check-list">
+                ${visible.length ? visible.map(item => `
+                  <div class="check-row ${item.done ? 'done' : ''}" data-toggle-check="${item.id}" role="checkbox" aria-checked="${item.done ? 'true' : 'false'}" tabindex="0">
+                    <span class="check-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m20 6-11 11-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="check-text">${escapeHtml(item.text)}</span>
+                    ${item.custom ? `
+                      <button type="button" class="icon-del-btn" data-del-check="${item.id}" title="حذف" aria-label="حذف">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+                        </svg>
+                      </button>
+                    ` : ''}
+                  </div>
+                `).join('') : `<div class="empty-state">موردی در این دسته نیست.</div>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (!container.innerHTML.trim()) {
+          container.innerHTML = `<div class="card"><div class="empty-state" style="margin-top:0;">موردی با این فیلتر پیدا نشد.</div></div>`;
+        }
+
+        container.querySelectorAll('[data-toggle-check]').forEach(row => {
+          const toggle = () => {
+            const id = row.dataset.toggleCheck;
+            const item = state.checklist.find(i => i.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            saveState();
+            renderChecklist();
+          };
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del-check]')) return;
+            toggle();
+          });
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-del-check]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.delCheck;
+            state.checklist = state.checklist.filter(i => i.id !== id);
+            saveState();
+            renderChecklist();
+            showToast('مورد از چک‌لیست حذف شد');
+          });
+        });
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Bottom Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // ETF Filters
+        document.querySelectorAll('#etfFilterChips .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.ui.etfFilter = chip.dataset.filter;
+            saveState();
+            renderEtfList();
+          });
+        });
+
+        // Reset ETF modal
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('resetEtfBtn').addEventListener('click', () => {
+          resetModal.classList.add('open');
+          resetModal.setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', () => {
+          resetModal.classList.remove('open');
+          resetModal.setAttribute('aria-hidden', 'true');
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          state.etfs = JSON.parse(JSON.stringify(DEFAULT_ETFS));
+          state.ui.lastUpdated = '۲۹ آذر ۱۴۰۵';
+          saveState();
+          resetModal.classList.remove('open');
+          resetModal.setAttribute('aria-hidden', 'true');
+          renderEtfList();
+          renderPositions();
+          showToast('قیمت‌ها به ۲۹ آذر ۱۴۰۵ بازنشانی شد');
+        });
+        resetModal.addEventListener('click', (e) => {
+          if (e.target === resetModal) {
+            resetModal.classList.remove('open');
+            resetModal.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        // Install Modal
+        const installModal = document.getElementById('installModal');
+        document.getElementById('openInstallBtn').addEventListener('click', () => {
+          installModal.classList.add('open');
+          installModal.setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('closeInstallBtn').addEventListener('click', () => {
+          installModal.classList.remove('open');
+          installModal.setAttribute('aria-hidden', 'true');
+        });
+        installModal.addEventListener('click', (e) => {
+          if (e.target === installModal) {
+            installModal.classList.remove('open');
+            installModal.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        // Add Position
+        document.getElementById('positionForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const symbol = document.getElementById('posSymbol').value;
+          const buyPrice = parseFloat(document.getElementById('posPrice').value);
+          const units = parseInt(document.getElementById('posUnits').value, 10);
+          const date = document.getElementById('posDate').value.trim() || '۱۴۰۵/۰۹/۲۹';
+          if (!Number.isFinite(buyPrice) || buyPrice <= 0 || !Number.isFinite(units) || units <= 0) {
+            showToast('قیمت و تعداد واحد معتبر وارد کنید');
+            return;
+          }
+          state.positions.unshift({
+            id: 'p_' + Date.now(),
+            symbol,
+            buyPrice,
+            units,
+            date
+          });
+          saveState();
+          document.getElementById('posPrice').value = '';
+          document.getElementById('posUnits').value = '';
+          renderPositions();
+          showToast('موقعیت خرید ثبت شد');
+        });
+
+        // Transaction Type Toggle
+        const expBtn = document.getElementById('typeExpenseBtn');
+        const incBtn = document.getElementById('typeIncomeBtn');
+        const catSelect = document.getElementById('txCategory');
+
+        function setTxType(type) {
+          state.ui.txType = type;
+          expBtn.classList.toggle('active', type === 'expense');
+          expBtn.classList.toggle('expense', type === 'expense');
+          incBtn.classList.toggle('active', type === 'income');
+          incBtn.classList.toggle('income', type === 'income');
+        }
+
+        expBtn.addEventListener('click', () => setTxType('expense'));
+        incBtn.addEventListener('click', () => {
+          setTxType('income');
+          catSelect.value = 'درآمد غیرحقوق';
+        });
+        catSelect.addEventListener('change', () => {
+          if (catSelect.value === 'درآمد غیرحقوق') setTxType('income');
+          else if (state.ui.txType === 'income' && catSelect.value !== 'سایر') setTxType('expense');
+        });
+
+        // Add Transaction
+        document.getElementById('txForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const amount = parseFloat(document.getElementById('txAmount').value);
+          const title = document.getElementById('txTitle').value.trim();
+          const category = catSelect.value;
+          const date = document.getElementById('txDate').value.trim() || '۱۴۰۵/۰۹/۲۹';
+          if (!Number.isFinite(amount) || amount <= 0 || !title) {
+            showToast('مبلغ و عنوان معتبر وارد کنید');
+            return;
+          }
+          state.transactions.unshift({
+            id: 't_' + Date.now(),
+            type: state.ui.txType,
+            amount,
+            title,
+            category,
+            date
+          });
+          saveState();
+          document.getElementById('txAmount').value = '';
+          document.getElementById('txTitle').value = '';
+          renderBudget();
+          showToast('تراکنش با موفقیت ثبت شد');
+        });
+
+        // Transaction Filter
+        document.querySelectorAll('#txFilterChips .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.ui.txFilter = chip.dataset.txFilter;
+            saveState();
+            renderTransactions();
+          });
+        });
+
+        // Checklist Filter
+        document.querySelectorAll('#checkFilterChips .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.ui.checkFilter = chip.dataset.checkFilter;
+            saveState();
+            renderChecklist();
+          });
+        });
+
+        // Add Custom Checklist Item
+        document.getElementById('addCheckForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const group = document.getElementById('newCheckGroup').value;
+          const text = document.getElementById('newCheckTitle').value.trim();
+          if (!text) return;
+          state.checklist.push({
+            id: 'c_' + Date.now(),
+            group,
+            text,
+            done: false,
+            custom: true
+          });
+          saveState();
+          document.getElementById('newCheckTitle').value = '';
+          renderChecklist();
+          showToast('مورد جدید به چک‌لیست اضافه شد');
+        });
+      }
+
+      function init() {
+        bindEvents();
+        renderEtfList();
+        renderPositions();
+        renderBudget();
+        renderChecklist();
+        updateCountdown();
+        if (countdownTimer) clearInterval(countdownTimer);
+        countdownTimer = setInterval(updateCountdown, 1000);
+        if (state.ui.activeTab && state.ui.activeTab !== 'etf') {
+          switchTab(state.ui.activeTab);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
