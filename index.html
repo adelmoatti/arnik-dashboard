@@ -10,9 +10,6 @@
   <meta name="theme-color" content="#f2f4f7" />
   <title>داشبورد مالی و شمارش معکوس آرنیک</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-size='84' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%D8%A2%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f2f4f7;
@@ -55,7 +52,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', Tahoma, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", Tahoma, sans-serif;
       font-feature-settings: "tnum";
       line-height: 1.5;
       min-height: 100%;
@@ -86,42 +83,46 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      padding: calc(12px + var(--safe-top)) 16px 12px;
-      background: rgba(242, 244, 247, 0.84);
+      padding: calc(11px + var(--safe-top)) 14px 11px;
+      background: rgba(242, 244, 247, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(15, 23, 42, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #0f172a 0%, #059669 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .brand-text h1 {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -131,9 +132,17 @@
 
     .brand-text p {
       margin: 0;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .header-btn {
@@ -141,13 +150,13 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 9px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: var(--shadow-sm);
@@ -155,29 +164,33 @@
     }
 
     .header-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .header-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 13.5px;
+      height: 13.5px;
       flex-shrink: 0;
       color: var(--primary);
     }
 
+    .header-btn.backup-btn svg {
+      color: var(--emerald);
+    }
+
     /* Main Content */
     .main-content {
-      padding: 14px 16px 0;
+      padding: 13px 14px 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .tab-panel {
       display: none;
       flex-direction: column;
-      gap: 14px;
-      animation: fadeUp 0.22s ease;
+      gap: 13px;
+      animation: fadeUp 0.2s ease;
     }
 
     .tab-panel.active {
@@ -185,7 +198,7 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -194,7 +207,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 14px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -222,11 +235,216 @@
       font-weight: 500;
     }
 
+    /* Live Market Rates Strip */
+    .rates-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rates-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .rates-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rate-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 7px 9px;
+      transition: border-color 0.15s ease;
+    }
+
+    .rate-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    .rate-box label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .rate-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rate-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 0;
+      outline: none;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .rate-unit {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Balance Sheet Hero */
+    .balance-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #064e3b 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .balance-hero::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.24), transparent 70%);
+      top: -55px;
+      left: -35px;
+      pointer-events: none;
+    }
+
+    .bh-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bh-label {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+    }
+
+    .bh-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    .bh-total {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #6ee7b7;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bh-total small {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .bh-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .bh-item {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .bh-item-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2px;
+    }
+
+    .bh-item-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .bh-item-sub {
+      display: block;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 1px;
+    }
+
+    .bh-cashflow {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cf-cell span {
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .cf-cell strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .cf-cell strong.inc { color: #6ee7b7; }
+    .cf-cell strong.exp { color: #fda4af; }
+    .cf-cell strong.bal { color: #ffffff; }
+
     /* Summary Grid */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .stats-row.cols-3 {
@@ -237,19 +455,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       box-shadow: var(--shadow-sm);
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       display: block;
     }
 
     .stat-value {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--text);
       display: block;
@@ -271,8 +489,8 @@
       font-family: inherit;
       border: none;
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13px;
+      padding: 10px 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -312,12 +530,10 @@
       border: 1px solid var(--border);
     }
 
-    .btn-danger-soft {
-      background: var(--red-soft);
-      color: var(--red-text);
-      padding: 6px 10px;
+    .btn-sm {
+      padding: 7px 10px;
       font-size: 11.5px;
-      border-radius: 9px;
+      border-radius: 10px;
     }
 
     /* Filter Chips */
@@ -335,9 +551,9 @@
       background: var(--surface);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -354,16 +570,15 @@
     .etf-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .etf-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 13px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease;
     }
 
     .etf-card.status-buy { border-right: 4px solid var(--emerald); }
@@ -375,19 +590,19 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .etf-identity {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .etf-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -421,7 +636,7 @@
     }
 
     .type-pill {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -447,7 +662,7 @@
     .bubble-val.hold { color: var(--text-secondary); }
 
     .bubble-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       direction: rtl;
     }
@@ -456,11 +671,11 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3.5px 9px;
       border-radius: 999px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .status-badge.buy { background: var(--emerald-soft); color: var(--emerald-text); }
@@ -470,7 +685,7 @@
     .etf-inputs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .field-mini {
@@ -511,7 +726,7 @@
     .etf-formula-note {
       font-size: 10.5px;
       color: var(--text-muted);
-      margin: 4px 0 0;
+      margin: 0;
       text-align: center;
     }
 
@@ -533,8 +748,8 @@
     }
 
     .form-group label {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-secondary);
     }
 
@@ -546,7 +761,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 12px;
       outline: none;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -569,7 +784,7 @@
       padding: 4px;
       border-radius: 12px;
       gap: 4px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .seg-btn {
@@ -609,11 +824,11 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
     }
 
     .list-row-info {
@@ -643,11 +858,11 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 3px;
     }
 
     .amount-text {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       direction: ltr;
     }
@@ -661,13 +876,13 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .mini-alert.red { background: var(--red-soft); color: var(--red-text); }
     .mini-alert.amber { background: var(--amber-soft); color: var(--amber-text); }
     .mini-alert.green { background: var(--emerald-soft); color: var(--emerald-text); }
 
-    .icon-del-btn {
+    .icon-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -680,14 +895,19 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .icon-del-btn:hover, .icon-del-btn:active {
+    .icon-btn.del:hover, .icon-btn.del:active {
       background: var(--red-soft);
       color: var(--red);
     }
 
+    .icon-btn.edit:hover, .icon-btn.edit:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
     .empty-state {
       text-align: center;
-      padding: 18px 10px;
+      padding: 16px 10px;
       font-size: 12px;
       color: var(--text-muted);
       background: var(--surface-subtle);
@@ -701,7 +921,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -718,24 +938,23 @@
     }
 
     .budget-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
     }
 
     .budget-nums {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
     .progress-track {
-      height: 10px;
+      height: 9px;
       border-radius: 999px;
       background: var(--slate-soft);
       overflow: hidden;
-      position: relative;
     }
 
     .progress-fill {
@@ -753,56 +972,61 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Red line cards */
-    .redline-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .redline-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .redline-card.ok { border-color: rgba(5, 150, 105, 0.3); background: #f8fffa; }
-    .redline-card.breach { border-color: rgba(225, 29, 72, 0.45); background: #fff5f7; }
-
-    .redline-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .redline-sub {
       font-size: 10.5px;
       color: var(--text-muted);
-      line-height: 1.4;
     }
 
-    .redline-input-row {
+    /* Holdings Editor Grid */
+    .holdings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .holding-field {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .holding-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .holding-field.ok {
+      border-color: rgba(5, 150, 105, 0.3);
+      background: #f8fffa;
+    }
+
+    .holding-field.breach {
+      border-color: rgba(225, 29, 72, 0.45);
+      background: #fff5f7;
+    }
+
+    .holding-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .holding-input-row {
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .redline-input-row input {
+    .holding-input-row input {
       width: 100%;
       border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 6px 8px;
+      border-radius: 8px;
+      padding: 5px 8px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       direction: ltr;
       text-align: right;
@@ -811,19 +1035,26 @@
       outline: none;
     }
 
-    .redline-unit {
+    .holding-unit {
       font-size: 10.5px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       white-space: nowrap;
       font-weight: 600;
+    }
+
+    .holding-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: block;
     }
 
     /* Countdown Hero */
     .hero-countdown {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #065f46 100%);
       color: #ffffff;
-      border-radius: 24px;
-      padding: 20px 18px;
+      border-radius: 22px;
+      padding: 18px 16px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
@@ -832,8 +1063,8 @@
     .hero-countdown::after {
       content: "";
       position: absolute;
-      width: 180px;
-      height: 180px;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
       top: -60px;
@@ -842,41 +1073,40 @@
     }
 
     .hero-eyebrow {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.78);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-date-chip {
       background: rgba(255, 255, 255, 0.14);
-      padding: 3px 9px;
+      padding: 2.5px 8px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       color: #ffffff;
     }
 
     .countdown-main {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
     .countdown-days {
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 800;
       line-height: 1;
-      letter-spacing: -0.02em;
       color: #6ee7b7;
     }
 
     .countdown-unit {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #ffffff;
     }
@@ -885,27 +1115,27 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .clock-cell {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 7px 6px;
       text-align: center;
     }
 
     .clock-num {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       direction: ltr;
     }
 
     .clock-lbl {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       color: rgba(255, 255, 255, 0.72);
     }
 
@@ -937,11 +1167,18 @@
     }
 
     /* Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .check-group {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 13px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -949,7 +1186,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 9px;
     }
 
     .check-group-title {
@@ -959,15 +1197,24 @@
       align-items: center;
       gap: 6px;
       margin: 0;
+      min-width: 0;
+    }
+
+    .check-group-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
     }
 
     .check-group-count {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--slate-soft);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
+      margin-left: 2px;
     }
 
     .check-list {
@@ -979,19 +1226,26 @@
     .check-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 11px;
+      gap: 9px;
+      padding: 9px 10px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
-      cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
-      user-select: none;
     }
 
     .check-row.done {
       background: var(--emerald-soft);
       border-color: rgba(5, 150, 105, 0.22);
+    }
+
+    .check-toggle-area {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
     }
 
     .check-box {
@@ -1026,12 +1280,24 @@
       transform: scale(1);
     }
 
-    .check-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+    .check-content {
+      min-width: 0;
       flex: 1;
-      line-height: 1.45;
+    }
+
+    .check-text {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .check-note {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .check-row.done .check-text {
@@ -1040,10 +1306,36 @@
       opacity: 0.85;
     }
 
-    .add-task-row {
+    .check-row-actions {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+
+    .add-inline-btn {
       margin-top: 8px;
+      width: 100%;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .add-inline-btn:hover, .add-inline-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.35);
     }
 
     /* Bottom Tab Bar */
@@ -1056,7 +1348,7 @@
       max-width: 540px;
       height: calc(var(--tabbar-h) + var(--safe-bottom));
       padding: 8px 14px calc(10px + var(--safe-bottom));
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
@@ -1107,7 +1399,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -1125,9 +1417,11 @@
       max-width: 500px;
       background: var(--surface);
       border-radius: 24px;
-      padding: 18px 18px calc(18px + var(--safe-bottom));
+      padding: 16px 16px calc(18px + var(--safe-bottom));
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
       animation: slideUp 0.22s ease;
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     @keyframes slideUp {
@@ -1140,20 +1434,20 @@
       height: 4px;
       background: #cbd5e1;
       border-radius: 999px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
     .modal-sheet h3 {
       margin: 0 0 8px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
     }
 
     .step-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin: 14px 0 16px;
+      gap: 9px;
+      margin: 12px 0 15px;
       padding: 0;
       list-style: none;
     }
@@ -1162,21 +1456,21 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-radius: 13px;
     }
 
     .step-num {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -1194,7 +1488,7 @@
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       box-shadow: var(--shadow-md);
       z-index: 80;
@@ -1212,10 +1506,10 @@
     @media (max-width: 390px) {
       .etf-inputs { grid-template-columns: 1fr 1fr; }
       .etf-inputs .field-mini:last-child { grid-column: 1 / -1; }
-      .redline-grid { grid-template-columns: 1fr; }
+      .holdings-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .stats-row.cols-3 { grid-template-columns: 1fr 1fr; }
-      .stats-row.cols-3 .stat-box:last-child { grid-column: 1 / -1; }
+      .bh-breakdown { grid-template-columns: 1fr; }
+      .rates-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1230,19 +1524,53 @@
           <p id="headerSubtitle">به‌روزرسانی پایه: ۲۹ آذر ۱۴۰۵</p>
         </div>
       </div>
-      <button type="button" class="header-btn" id="openInstallBtn" aria-label="راهنمای نصب روی آیفون">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12"></path>
-          <path d="m8 7 4-4 4 4"></path>
-          <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
-        </svg>
-        نصب روی آیفون
-      </button>
+      <div class="header-actions">
+        <button type="button" class="header-btn backup-btn" id="openBackupBtn" aria-label="پشتیبان‌گیری و بازیابی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          بکاپ
+        </button>
+        <button type="button" class="header-btn" id="openInstallBtn" aria-label="راهنمای نصب روی آیفون">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path>
+            <path d="m8 7 4-4 4 4"></path>
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
+          </svg>
+          نصب
+        </button>
+      </div>
     </header>
 
     <main class="main-content">
       <!-- TAB 1: ETFs & BUBBLE -->
       <section id="tab-etf" class="tab-panel active" role="tabpanel" aria-label="صندوق‌ها">
+        <!-- Quick Live Rates Mirror -->
+        <div class="rates-card">
+          <div class="rates-head">
+            <span class="rates-title">⚡ نرخ مرجع دلار و طلای ۱۸ عیار</span>
+            <span class="section-sub">به‌روزرسانی آنی تراز</span>
+          </div>
+          <div class="rates-grid">
+            <div class="rate-box">
+              <label for="etfUsdRate"><span>دلار آزاد</span></label>
+              <div class="rate-input-wrap">
+                <input id="etfUsdRate" type="number" inputmode="numeric" data-rate="usd" />
+                <span class="rate-unit">تومان</span>
+              </div>
+            </div>
+            <div class="rate-box">
+              <label for="etfGoldRate"><span>طلای ۱۸ عیار</span></label>
+              <div class="rate-input-wrap">
+                <input id="etfGoldRate" type="number" inputmode="numeric" data-rate="gold18" />
+                <span class="rate-unit">تومان/گرم</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="stats-row cols-3">
           <div class="stat-box">
             <span class="stat-label">فرصت خرید</span>
@@ -1324,35 +1652,82 @@
         </div>
       </section>
 
-      <!-- TAB 2: FINANCE & BUDGET -->
+      <!-- TAB 2: FINANCE, BALANCE SHEET & BUDGET -->
       <section id="tab-budget" class="tab-panel" role="tabpanel" aria-label="مالی و بودجه">
-        <div class="stats-row">
-          <div class="stat-box">
-            <span class="stat-label">کل هزینه ثبت‌شده</span>
-            <span class="stat-value red" id="totalExpenseVal">۰ م‌ت</span>
+        <!-- Prominent Live Market Rates -->
+        <div class="rates-card">
+          <div class="rates-head">
+            <span class="rates-title">📈 نرخ‌های زنده بازار (تغییر آنی تراز)</span>
+            <span class="section-sub">تومان</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-label">درآمد غیرحقوق</span>
-            <span class="stat-value emerald" id="totalIncomeVal">۰ م‌ت</span>
+          <div class="rates-grid">
+            <div class="rate-box">
+              <label for="budgetUsdRate"><span>نرخ دلار آزاد</span></label>
+              <div class="rate-input-wrap">
+                <input id="budgetUsdRate" type="number" inputmode="numeric" data-rate="usd" />
+                <span class="rate-unit">تومان</span>
+              </div>
+            </div>
+            <div class="rate-box">
+              <label for="budgetGoldRate"><span>نرخ طلای ۱۸ عیار</span></label>
+              <div class="rate-input-wrap">
+                <input id="budgetGoldRate" type="number" inputmode="numeric" data-rate="gold18" />
+                <span class="rate-unit">تومان/گرم</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Caps & Red Lines -->
+        <!-- Balance Sheet Hero -->
+        <div class="balance-hero">
+          <div class="bh-top">
+            <span class="bh-label">تراز دارایی و نقدینگی (جمع کل دارایی‌ها)</span>
+            <span class="bh-badge" id="bhNetBillion">~۰ میلیارد تومان</span>
+          </div>
+          <div class="bh-total">
+            <span id="bhTotalAssets">۰</span>
+            <small>میلیون تومان</small>
+          </div>
+          <div class="bh-breakdown" id="bhBreakdown"></div>
+          <div class="bh-cashflow">
+            <div class="cf-cell">
+              <span>درآمد ثبت‌شده</span>
+              <strong class="inc" id="cfIncome">۰ م‌ت</strong>
+            </div>
+            <div class="cf-cell">
+              <span>هزینه ثبت‌شده</span>
+              <strong class="exp" id="cfExpense">۰ م‌ت</strong>
+            </div>
+            <div class="cf-cell">
+              <span>مانده نقدی جاری</span>
+              <strong class="bal" id="cfCurrentCash">۰ م‌ت</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Initial Holdings & Red Lines -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">ویرایش مقادیر اولیه و خط قرمزها</h2>
+            <span class="section-sub">ذخیره آنی</span>
+          </div>
+          <div class="holdings-grid" id="holdingsEditor"></div>
+        </div>
+
+        <!-- Caps & Progress Bars -->
         <div class="card">
           <div class="section-head">
             <h2 class="section-title">سقف‌ها و اهداف مالی</h2>
             <span class="section-sub">میلیون تومان</span>
           </div>
           <div id="budgetBarsContainer"></div>
-
-          <div class="redline-grid" id="redlineContainer"></div>
         </div>
 
         <!-- Quick Transaction Form -->
         <div class="card">
           <div class="section-head">
             <h2 class="section-title">ثبت سریع تراکنش</h2>
-            <span class="section-sub">ذخیره خودکار در گوشی</span>
+            <span class="section-sub">مؤثر بر نقدینگی جاری</span>
           </div>
 
           <div class="seg-toggle">
@@ -1441,39 +1816,17 @@
           </div>
         </div>
 
-        <!-- Filter & Quick Add -->
-        <div class="chips" id="checkFilterChips">
-          <button type="button" class="chip active" data-check-filter="all">همه موارد</button>
-          <button type="button" class="chip" data-check-filter="pending">باقی‌مانده</button>
-          <button type="button" class="chip" data-check-filter="done">انجام‌شده</button>
-        </div>
-
-        <div id="checklistGroupsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
-
-        <!-- Add custom checklist item -->
-        <div class="card">
-          <div class="section-head" style="margin-bottom:6px;">
-            <h2 class="section-title">افزودن مورد دلخواه</h2>
+        <!-- Filter & New Group Toolbar -->
+        <div class="check-toolbar">
+          <div class="chips" id="checkFilterChips">
+            <button type="button" class="chip active" data-check-filter="all">همه</button>
+            <button type="button" class="chip" data-check-filter="pending">باقی‌مانده</button>
+            <button type="button" class="chip" data-check-filter="done">انجام‌شده</button>
           </div>
-          <form id="addCheckForm" class="form-grid">
-            <div class="form-group">
-              <label for="newCheckGroup">گروه</label>
-              <select id="newCheckGroup" class="form-control">
-                <option value="finance">مالی</option>
-                <option value="shopping">خریدها و مناسبت‌ها</option>
-                <option value="home">منزل و بیمارستان</option>
-                <option value="postbirth">پس از تولد و عید</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="newCheckTitle">عنوان کار</label>
-              <input id="newCheckTitle" type="text" class="form-control" placeholder="مثلاً هماهنگی عکاسی نوزادی" required />
-            </div>
-            <div class="form-group full">
-              <button type="submit" class="btn btn-primary">افزودن به چک‌لیست</button>
-            </div>
-          </form>
+          <button type="button" class="btn btn-soft btn-sm" id="addGroupBtn">+ سرفصل جدید</button>
         </div>
+
+        <div id="checklistGroupsContainer" style="display:flex;flex-direction:column;gap:11px;"></div>
       </section>
     </main>
 
@@ -1510,37 +1863,115 @@
       <div class="modal-handle"></div>
       <h3 id="installTitle">نصب روی صفحه اصلی آیفون (Safari)</h3>
       <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">
-        برای استفاده تمام‌صفحه و مثل اپلیکیشن واقعی، این ۳ مرحله ساده را در مرورگر <strong>Safari</strong> انجام دهید:
+        این صفحه هیچ فونت یا اسکریپت خارجی ندارد و با سرعت بالا روی Safari و GitHub Pages باز می‌شود:
       </p>
       <ol class="step-list">
         <li>
           <span class="step-num">۱</span>
-          <span>این صفحه را در <strong>Safari</strong> آیفون باز کنید و روی دکمه <strong>Share</strong> (مربع با فلش رو به بالا در پایین صفحه) بزنید.</span>
+          <span>صفحه را در <strong>Safari</strong> آیفون باز کنید و روی دکمه <strong>Share</strong> (مربع با فلش رو به بالا) بزنید.</span>
         </li>
         <li>
           <span class="step-num">۲</span>
-          <span>در منوی بازشده به پایین اسکرول کنید و گزینه <strong>Add to Home Screen</strong> را انتخاب نمایید.</span>
+          <span>به پایین اسکرول کنید و گزینه <strong>Add to Home Screen</strong> را انتخاب نمایید.</span>
         </li>
         <li>
           <span class="step-num">۳</span>
-          <span>نام را «آرنیک» بگذارید و روی <strong>Add</strong> بزنید. آیکون داشبورد به صفحه اصلی اضافه می‌شود.</span>
+          <span>نام را «آرنیک» بگذارید و روی <strong>Add</strong> بزنید تا مثل اپلیکیشن واقعی روی صفحه اصلی قرار بگیرد.</span>
         </li>
       </ol>
       <button type="button" class="btn btn-primary" style="width:100%;" id="closeInstallBtn">متوجه شدم</button>
     </div>
   </div>
 
-  <!-- Reset Confirm Modal -->
+  <!-- Backup & Restore Modal -->
+  <div class="modal-backdrop" id="backupModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+      <div class="modal-handle"></div>
+      <h3 id="backupTitle">پشتیبان‌گیری و بازیابی (JSON)</h3>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);">
+        قبل از آپدیت فایل <code>index.html</code> در GitHub یا تعویض گوشی، یک نسخه بکاپ دانلود کنید و در هر زمان دوباره بازیابی نمایید.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn btn-emerald" id="downloadBackupBtn">دانلود بکاپ JSON</button>
+        <button type="button" class="btn btn-soft" id="triggerRestoreBtn">بازیابی بکاپ از فایل JSON</button>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" />
+        <button type="button" class="btn btn-soft" id="closeBackupBtn" style="margin-top:4px;">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset ETF Confirm Modal -->
   <div class="modal-backdrop" id="resetModal" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
       <div class="modal-handle"></div>
       <h3 id="resetTitle">بازنشانی قیمت صندوق‌ها</h3>
       <p style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);">
-        آیا قیمت آخرین معامله، پایانی و NAV ابطال ۵ صندوق به مقادیر پیش‌فرض امروز (۲۹ آذر ۱۴۰۵) بازگردانده شود؟
+        آیا قیمت آخرین معامله، پایانی و NAV ابطال ۵ صندوق به مقادیر پیش‌فرض (۲۹ آذر ۱۴۰۵) بازگردانده شود؟
       </p>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-soft" style="flex:1;" id="cancelResetBtn">انصراف</button>
         <button type="button" class="btn" style="flex:1;background:var(--red);color:#fff;" id="confirmResetBtn">بازنشانی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit / Add Group Modal -->
+  <div class="modal-backdrop" id="groupModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+      <div class="modal-handle"></div>
+      <h3 id="groupModalTitle">افزودن سرفصل جدید</h3>
+      <form id="groupForm" class="form-grid">
+        <div class="form-group">
+          <label for="groupEmojiInput">آیکون / ایموجی</label>
+          <input id="groupEmojiInput" type="text" class="form-control" maxlength="4" value="📌" />
+        </div>
+        <div class="form-group">
+          <label for="groupTitleInput">نام سرفصل</label>
+          <input id="groupTitleInput" type="text" class="form-control" placeholder="مثلاً اتاق آرنیک" required />
+        </div>
+        <div class="form-group full" style="display:flex;flex-direction:row;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-soft" style="flex:1;" id="cancelGroupBtn">انصراف</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">ذخیره سرفصل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit / Add Checklist Item Modal -->
+  <div class="modal-backdrop" id="itemModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="modal-handle"></div>
+      <h3 id="itemModalTitle">افزودن مورد جدید</h3>
+      <form id="itemForm" class="form-grid">
+        <div class="form-group full">
+          <label for="itemTextInput">عنوان</label>
+          <input id="itemTextInput" type="text" class="form-control" placeholder="مثلاً خرید کالسکه" required />
+        </div>
+        <div class="form-group full">
+          <label for="itemNoteInput">مبلغ برآوردی / توضیح (اختیاری)</label>
+          <input id="itemNoteInput" type="text" class="form-control" placeholder="مثلاً سقف ۵۴ میلیون تومان" />
+        </div>
+        <div class="form-group full">
+          <label for="itemGroupSelect">سرفصل</label>
+          <select id="itemGroupSelect" class="form-control"></select>
+        </div>
+        <div class="form-group full" style="display:flex;flex-direction:row;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-soft" style="flex:1;" id="cancelItemBtn">انصراف</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Group Modal -->
+  <div class="modal-backdrop" id="deleteGroupModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="delGroupTitle">
+      <div class="modal-handle"></div>
+      <h3 id="delGroupTitle">حذف سرفصل</h3>
+      <p id="delGroupDesc" style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);"></p>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-soft" style="flex:1;" id="cancelDelGroupBtn">انصراف</button>
+        <button type="button" class="btn" style="flex:1;background:var(--red);color:#fff;" id="confirmDelGroupBtn">حذف سرفصل</button>
       </div>
     </div>
   </div>
@@ -1551,7 +1982,8 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'arnik_dashboard_v1';
+      const STORAGE_KEY_V2 = 'arnik_dashboard_v2';
+      const STORAGE_KEY_V1 = 'arnik_dashboard_v1';
       const TARGET_BIRTH_ISO = '2027-03-12T00:00:00'; // 21 Esfand 1405 / 12 March 2027
 
       const DEFAULT_ETFS = [
@@ -1562,7 +1994,7 @@
         { id: 'aghigh', name: 'عقیق', short: 'ق', type: 'equity', typeLabel: 'سهامی', last: 50505, close: 50661, nav: 50690 }
       ];
 
-      const CHECKLIST_GROUPS = [
+      const DEFAULT_GROUPS = [
         { id: 'finance', title: 'مالی', emoji: '💼' },
         { id: 'shopping', title: 'خریدها و مناسبت‌ها', emoji: '🛍️' },
         { id: 'home', title: 'منزل و بیمارستان', emoji: '🏥' },
@@ -1570,24 +2002,24 @@
       ];
 
       const DEFAULT_CHECKLIST = [
-        { id: 'c1', group: 'finance', text: 'دریافت ۵۰۰ میلیون درآمد غیرحقوق', done: false },
-        { id: 'c2', group: 'finance', text: 'فروش ۳,۰۰۰ دلار و حفظ ۳,۶۰۰ دلار اضطراری', done: false },
-        { id: 'c3', group: 'finance', text: 'استعلام بیمه تکمیلی زایمان', done: false },
-        { id: 'c4', group: 'finance', text: 'حساب جدا برای تنخواه احتیاط (~۳۵ میلیون)', done: false },
+        { id: 'c1', group: 'finance', text: 'دریافت ۵۰۰ میلیون درآمد غیرحقوق', note: 'هدف ۵۰۰ میلیون تومان', done: false },
+        { id: 'c2', group: 'finance', text: 'فروش ۳,۰۰۰ دلار و حفظ ۳,۶۰۰ دلار اضطراری', note: 'خط قرمز: ۳,۶۰۰ دلار', done: false },
+        { id: 'c3', group: 'finance', text: 'استعلام بیمه تکمیلی زایمان', note: '', done: false },
+        { id: 'c4', group: 'finance', text: 'حساب جدا برای تنخواه احتیاط', note: '~۳۵ میلیون تومان', done: false },
 
-        { id: 'c5', group: 'shopping', text: 'کفش شب چله نیکا (سقف ۵۴ میلیون)', done: false },
-        { id: 'c6', group: 'shopping', text: 'سرویس طلای نیکا (~۱.۲ میلیارد)', done: false },
-        { id: 'c7', group: 'shopping', text: 'لوستر اتاق آرنیک و ساک زایمان (۱۵ میلیون)', done: false },
-        { id: 'c8', group: 'shopping', text: 'تکمیل پوشک پریما (سایزهای میانی)', done: false },
-        { id: 'c9', group: 'shopping', text: 'هدیه ولنتاین (سقف ۲۰ میلیون)', done: false },
+        { id: 'c5', group: 'shopping', text: 'کفش شب چله نیکا', note: 'سقف ۵۴ میلیون', done: false },
+        { id: 'c6', group: 'shopping', text: 'سرویس طلای نیکا', note: '~۱.۲ میلیارد', done: false },
+        { id: 'c7', group: 'shopping', text: 'لوستر اتاق آرنیک و ساک زایمان', note: '۱۵ میلیون', done: false },
+        { id: 'c8', group: 'shopping', text: 'تکمیل پوشک پریما (سایزهای میانی)', note: '', done: false },
+        { id: 'c9', group: 'shopping', text: 'هدیه ولنتاین', note: 'سقف ۲۰ میلیون', done: false },
 
-        { id: 'c10', group: 'home', text: 'نظافت ۲×۵ میلیون', done: false },
-        { id: 'c11', group: 'home', text: 'نقدینگی بیمارستان (۵۰ میلیون)', done: false },
-        { id: 'c12', group: 'home', text: 'گوسفند قربانی (~۳۰ میلیون)', done: false },
+        { id: 'c10', group: 'home', text: 'نظافت منزل', note: '۲×۵ میلیون', done: false },
+        { id: 'c11', group: 'home', text: 'نقدینگی بیمارستان', note: '۵۰ میلیون', done: false },
+        { id: 'c12', group: 'home', text: 'گوسفند قربانی', note: '~۳۰ میلیون', done: false },
 
-        { id: 'c13', group: 'postbirth', text: 'پذیرایی یک‌هفته‌ای', done: false },
-        { id: 'c14', group: 'postbirth', text: 'مهمانی تولد (سقف ۲۰۰ میلیون)', done: false },
-        { id: 'c15', group: 'postbirth', text: 'هزینه‌های عید و سفر اراک', done: false }
+        { id: 'c13', group: 'postbirth', text: 'پذیرایی یک‌هفته‌ای', note: '', done: false },
+        { id: 'c14', group: 'postbirth', text: 'مهمانی تولد', note: 'سقف ۲۰۰ میلیون', done: false },
+        { id: 'c15', group: 'postbirth', text: 'هزینه‌های عید و سفر اراک', note: '', done: false }
       ];
 
       const BUDGET_CAPS = [
@@ -1599,15 +2031,24 @@
 
       function defaultState() {
         return {
+          version: 2,
+          rates: {
+            usd: 291000,      // تومان
+            gold18: 24981500  // تومان به ازای هر گرم
+          },
+          balance: {
+            cashInitialMillion: 0,
+            depositMillion: 3000,
+            depositMinMillion: 3000,
+            usdEmergency: 3600,
+            usdSellable: 3000,
+            usdEmergencyMin: 3600,
+            goldGrams: 0
+          },
           etfs: JSON.parse(JSON.stringify(DEFAULT_ETFS)),
           positions: [],
           transactions: [],
-          reserves: {
-            usdTotal: 6600,
-            usdEmergency: 3600,
-            depositMillion: 3000,
-            depositMinMillion: 3000
-          },
+          checklistGroups: JSON.parse(JSON.stringify(DEFAULT_GROUPS)),
           checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
           ui: {
             activeTab: 'etf',
@@ -1620,20 +2061,67 @@
         };
       }
 
+      function normalizeState(raw) {
+        const base = defaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        const checklistGroups = Array.isArray(raw.checklistGroups) && raw.checklistGroups.length
+          ? raw.checklistGroups.map(g => ({
+              id: String(g.id || ('g_' + Date.now())),
+              title: String(g.title || 'سرفصل'),
+              emoji: String(g.emoji || '📌')
+            }))
+          : base.checklistGroups;
+
+        const checklist = Array.isArray(raw.checklist)
+          ? raw.checklist.map(i => ({
+              id: String(i.id || ('c_' + Date.now())),
+              group: String(i.group || checklistGroups[0].id),
+              text: String(i.text || ''),
+              note: typeof i.note === 'string' ? i.note : '',
+              done: Boolean(i.done)
+            }))
+          : base.checklist;
+
+        const balance = Object.assign({}, base.balance, raw.balance || {});
+        // Safe migration from v1 reserves if present
+        if (!raw.balance && raw.reserves) {
+          if (Number.isFinite(Number(raw.reserves.depositMillion))) {
+            balance.depositMillion = Number(raw.reserves.depositMillion);
+          }
+          if (Number.isFinite(Number(raw.reserves.usdTotal))) {
+            const totalUsd = Number(raw.reserves.usdTotal);
+            balance.usdEmergency = Math.min(3600, totalUsd);
+            balance.usdSellable = Math.max(0, totalUsd - 3600);
+          }
+        }
+
+        return {
+          version: 2,
+          rates: {
+            usd: Number.isFinite(Number(raw.rates && raw.rates.usd)) ? Number(raw.rates.usd) : base.rates.usd,
+            gold18: Number.isFinite(Number(raw.rates && raw.rates.gold18)) ? Number(raw.rates.gold18) : base.rates.gold18
+          },
+          balance,
+          etfs: Array.isArray(raw.etfs) && raw.etfs.length ? raw.etfs : base.etfs,
+          positions: Array.isArray(raw.positions) ? raw.positions : [],
+          transactions: Array.isArray(raw.transactions) ? raw.transactions : [],
+          checklistGroups,
+          checklist,
+          ui: Object.assign({}, base.ui, raw.ui || {})
+        };
+      }
+
       function loadState() {
         try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          const base = defaultState();
-          return {
-            etfs: Array.isArray(parsed.etfs) && parsed.etfs.length ? parsed.etfs : base.etfs,
-            positions: Array.isArray(parsed.positions) ? parsed.positions : [],
-            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-            reserves: Object.assign({}, base.reserves, parsed.reserves || {}),
-            checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : base.checklist,
-            ui: Object.assign({}, base.ui, parsed.ui || {})
-          };
+          const rawV2 = window.localStorage.getItem(STORAGE_KEY_V2);
+          if (rawV2) return normalizeState(JSON.parse(rawV2));
+          const rawV1 = window.localStorage.getItem(STORAGE_KEY_V1);
+          if (rawV1) {
+            const migrated = normalizeState(JSON.parse(rawV1));
+            window.localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
+            return migrated;
+          }
+          return defaultState();
         } catch (err) {
           return defaultState();
         }
@@ -1641,7 +2129,7 @@
 
       function saveState() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
         } catch (err) {
           // Ignore storage quota or sandbox errors gracefully
         }
@@ -1650,6 +2138,9 @@
       let state = loadState();
       let toastTimer = null;
       let countdownTimer = null;
+      let editingGroupId = null;
+      let editingItemId = null;
+      let deletingGroupId = null;
 
       // Helpers
       function toFaDigits(value) {
@@ -1686,7 +2177,21 @@
         el.textContent = msg;
         el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
       }
 
       function calcBubble(etf) {
@@ -1709,6 +2214,60 @@
         return { key: 'hold', label: '⚪ عادی / صبر' };
       }
 
+      function computeBalanceMetrics() {
+        const usdRate = Number(state.rates.usd) || 0;
+        const goldRate = Number(state.rates.gold18) || 0;
+
+        const totalIncome = state.transactions
+          .filter(t => t.type === 'income')
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const totalExpense = state.transactions
+          .filter(t => t.type === 'expense')
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+        const cashInitial = Number(state.balance.cashInitialMillion) || 0;
+        const currentCash = cashInitial + totalIncome - totalExpense;
+        const deposit = Number(state.balance.depositMillion) || 0;
+
+        const usdEmergency = Number(state.balance.usdEmergency) || 0;
+        const usdSellable = Number(state.balance.usdSellable) || 0;
+        const usdEmergencyMillion = (usdEmergency * usdRate) / 1000000;
+        const usdSellableMillion = (usdSellable * usdRate) / 1000000;
+        const usdTotalMillion = usdEmergencyMillion + usdSellableMillion;
+
+        const goldGrams = Number(state.balance.goldGrams) || 0;
+        const goldMillion = (goldGrams * goldRate) / 1000000;
+
+        let etfPositionsMillion = 0;
+        state.positions.forEach(pos => {
+          const etf = state.etfs.find(e => e.id === pos.symbol);
+          const priceRial = etf ? (Number(etf.last) || 0) : (Number(pos.buyPrice) || 0);
+          const units = Number(pos.units) || 0;
+          etfPositionsMillion += (priceRial * units) / 10000000; // Rial -> Toman (/10) -> Million (/1e6)
+        });
+
+        const totalAssetsMillion = currentCash + deposit + usdTotalMillion + goldMillion + etfPositionsMillion;
+
+        return {
+          usdRate,
+          goldRate,
+          totalIncome,
+          totalExpense,
+          cashInitial,
+          currentCash,
+          deposit,
+          usdEmergency,
+          usdSellable,
+          usdEmergencyMillion,
+          usdSellableMillion,
+          usdTotalMillion,
+          goldGrams,
+          goldMillion,
+          etfPositionsMillion,
+          totalAssetsMillion
+        };
+      }
+
       // Tab Switching
       function switchTab(tabId) {
         state.ui.activeTab = tabId;
@@ -1722,6 +2281,16 @@
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Sync Market Rate Inputs across both tabs
+      function syncRateInputs(sourceEl) {
+        document.querySelectorAll('input[data-rate="usd"]').forEach(inp => {
+          if (inp !== sourceEl) inp.value = state.rates.usd;
+        });
+        document.querySelectorAll('input[data-rate="gold18"]').forEach(inp => {
+          if (inp !== sourceEl) inp.value = state.rates.gold18;
+        });
       }
 
       // Render Tab 1: ETFs
@@ -1785,7 +2354,6 @@
           `;
         }).join('');
 
-        // Bind quick inline edits without losing focus
         container.querySelectorAll('input[data-etf-field]').forEach(inp => {
           inp.addEventListener('input', () => {
             const id = inp.dataset.etfId;
@@ -1819,6 +2387,7 @@
             }
             renderEtfSummary();
             renderPositions();
+            renderBalanceSheetOnly();
           });
         });
 
@@ -1832,7 +2401,7 @@
         document.getElementById('posCountLabel').textContent = toFaDigits(state.positions.length) + ' موقعیت';
 
         if (!state.positions.length) {
-          container.innerHTML = `<div class="empty-state">هنوز خریدی ثبت نکرده‌اید. با فرم بالا موقعیت جدید اضافه کنید تا سود/زیان و هشدار فروش محاسبه شود.</div>`;
+          container.innerHTML = `<div class="empty-state">هنوز خریدی ثبت نکرده‌اید. با فرم بالا موقعیت جدید اضافه کنید تا سود/زیان، هشدار فروش و ارزش آن در تراز دارایی محاسبه شود.</div>`;
           return;
         }
 
@@ -1842,7 +2411,8 @@
           const buyPrice = Number(pos.buyPrice) || 1;
           const units = Number(pos.units) || 0;
           const pnlPct = ((currentPrice - buyPrice) / buyPrice) * 100;
-          const pnlAbsRial = (currentPrice - buyPrice) * units;
+          const pnlAbsToman = ((currentPrice - buyPrice) * units) / 10;
+          const valMillion = (currentPrice * units) / 10000000;
           const bubble = calcBubble(etf);
 
           let alertHtml = '';
@@ -1859,13 +2429,13 @@
                   <span>${escapeHtml(etf.name)}</span>
                   <span class="type-pill ${etf.type}">${fmtNum(units)} واحد</span>
                 </div>
-                <div class="list-row-meta">خرید: ${fmtNum(buyPrice)} ریال · ${escapeHtml(pos.date)}</div>
+                <div class="list-row-meta">ارزش روز: ${fmtNum(valMillion, 2)} م‌ت · خرید: ${fmtNum(buyPrice)} ریال</div>
                 ${alertHtml}
               </div>
               <div class="list-row-right">
                 <span class="amount-text ${pnlPct >= 0 ? 'plus' : 'minus'}">${fmtSignedPct(pnlPct)}</span>
-                <span class="list-row-meta">${pnlAbsRial >= 0 ? '+' : ''}${fmtNum(Math.round(pnlAbsRial / 10))} تومان</span>
-                <button type="button" class="icon-del-btn" data-del-pos="${pos.id}" title="حذف موقعیت" aria-label="حذف موقعیت">
+                <span class="list-row-meta">${pnlAbsToman >= 0 ? '+' : ''}${fmtNum(Math.round(pnlAbsToman))} ت</span>
+                <button type="button" class="icon-btn del" data-del-pos="${pos.id}" title="حذف موقعیت" aria-label="حذف موقعیت">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -1883,30 +2453,148 @@
             state.positions = state.positions.filter(p => p.id !== id);
             saveState();
             renderPositions();
+            renderBalanceSheetOnly();
             showToast('موقعیت حذف شد');
           });
         });
       }
 
-      // Render Tab 2: Finance & Budget
+      // Render Balance Sheet (fast update without re-rendering focused inputs)
+      function renderBalanceSheetOnly() {
+        const m = computeBalanceMetrics();
+        document.getElementById('bhTotalAssets').textContent = fmtNum(m.totalAssetsMillion, 2);
+        document.getElementById('bhNetBillion').textContent = `~${fmtNum(m.totalAssetsMillion / 1000, 2)} میلیارد تومان`;
+
+        document.getElementById('bhBreakdown').innerHTML = `
+          <div class="bh-item">
+            <span class="bh-item-lbl">🏦 سپرده بانکی</span>
+            <span class="bh-item-val">${fmtNum(m.deposit, 1)} م‌ت</span>
+            <span class="bh-item-sub">${m.deposit >= (state.balance.depositMinMillion || 3000) ? 'خط قرمز حفظ شده' : 'زیر ۳ میلیارد!'}</span>
+          </div>
+          <div class="bh-item">
+            <span class="bh-item-lbl">💵 کل دلار (${fmtNum(m.usdEmergency + m.usdSellable)} $)</span>
+            <span class="bh-item-val">${fmtNum(m.usdTotalMillion, 2)} م‌ت</span>
+            <span class="bh-item-sub">اضطراری: ${fmtNum(m.usdEmergencyMillion, 1)} | فروش: ${fmtNum(m.usdSellableMillion, 1)}</span>
+          </div>
+          <div class="bh-item">
+            <span class="bh-item-lbl">🪙 طلای فیزیکی (${fmtNum(m.goldGrams, 2)} گرم)</span>
+            <span class="bh-item-val">${fmtNum(m.goldMillion, 2)} م‌ت</span>
+            <span class="bh-item-sub">نرخ هر گرم: ${fmtNum(m.goldRate)} ت</span>
+          </div>
+          <div class="bh-item">
+            <span class="bh-item-lbl">📊 صندوق‌های باز (ETF)</span>
+            <span class="bh-item-val">${fmtNum(m.etfPositionsMillion, 2)} م‌ت</span>
+            <span class="bh-item-sub">${toFaDigits(state.positions.length)} موقعیت فعال</span>
+          </div>
+        `;
+
+        document.getElementById('cfIncome').textContent = fmtNum(m.totalIncome, 2) + ' م‌ت';
+        document.getElementById('cfExpense').textContent = fmtNum(m.totalExpense, 2) + ' م‌ت';
+        document.getElementById('cfCurrentCash').textContent = fmtNum(m.currentCash, 2) + ' م‌ت';
+
+        // Also update helper subtitles inside holdings editor without touching active input focus
+        const usdEmSub = document.getElementById('subUsdEm');
+        if (usdEmSub) usdEmSub.textContent = `معادل: ${fmtNum(m.usdEmergencyMillion, 2)} م‌ت`;
+        const usdSellSub = document.getElementById('subUsdSell');
+        if (usdSellSub) usdSellSub.textContent = `معادل: ${fmtNum(m.usdSellableMillion, 2)} م‌ت`;
+        const goldSub = document.getElementById('subGold');
+        if (goldSub) goldSub.textContent = `معادل: ${fmtNum(m.goldMillion, 2)} م‌ت`;
+        const cashSub = document.getElementById('subCash');
+        if (cashSub) cashSub.textContent = `نقدی جاری: ${fmtNum(m.currentCash, 2)} م‌ت`;
+
+        const usdBox = document.getElementById('boxUsdEm');
+        if (usdBox) {
+          const ok = m.usdEmergency >= (state.balance.usdEmergencyMin || 3600);
+          usdBox.className = `holding-field ${ok ? 'ok' : 'breach'}`;
+        }
+        const depBox = document.getElementById('boxDeposit');
+        if (depBox) {
+          const ok = m.deposit >= (state.balance.depositMinMillion || 3000);
+          depBox.className = `holding-field ${ok ? 'ok' : 'breach'}`;
+        }
+      }
+
+      function renderHoldingsEditor() {
+        const b = state.balance;
+        const m = computeBalanceMetrics();
+        const depOk = m.deposit >= (b.depositMinMillion || 3000);
+        const usdOk = m.usdEmergency >= (b.usdEmergencyMin || 3600);
+
+        const el = document.getElementById('holdingsEditor');
+        el.innerHTML = `
+          <div class="holding-field">
+            <label for="hCash"><span>موجودی نقدی اولیه</span></label>
+            <div class="holding-input-row">
+              <input id="hCash" type="number" step="0.1" inputmode="decimal" value="${b.cashInitialMillion}" />
+              <span class="holding-unit">م‌ت</span>
+            </div>
+            <span class="holding-sub" id="subCash">نقدی جاری: ${fmtNum(m.currentCash, 2)} م‌ت</span>
+          </div>
+          <div class="holding-field ${depOk ? 'ok' : 'breach'}" id="boxDeposit">
+            <label for="hDeposit"><span>سپرده بانکی (حداقل ۳,۰۰۰)</span></label>
+            <div class="holding-input-row">
+              <input id="hDeposit" type="number" step="1" inputmode="decimal" value="${b.depositMillion}" min="0" />
+              <span class="holding-unit">م‌ت</span>
+            </div>
+            <span class="holding-sub">${depOk ? '🟢 خط قرمز حفظ شده' : '🔴 زیر ۳ میلیارد تومان'}</span>
+          </div>
+          <div class="holding-field ${usdOk ? 'ok' : 'breach'}" id="boxUsdEm">
+            <label for="hUsdEm"><span>دلار اضطراری (حداقل ۳,۶۰۰)</span></label>
+            <div class="holding-input-row">
+              <input id="hUsdEm" type="number" step="1" inputmode="numeric" value="${b.usdEmergency}" min="0" />
+              <span class="holding-unit">دلار</span>
+            </div>
+            <span class="holding-sub" id="subUsdEm">معادل: ${fmtNum(m.usdEmergencyMillion, 2)} م‌ت</span>
+          </div>
+          <div class="holding-field">
+            <label for="hUsdSell"><span>دلار قابل فروش</span></label>
+            <div class="holding-input-row">
+              <input id="hUsdSell" type="number" step="1" inputmode="numeric" value="${b.usdSellable}" min="0" />
+              <span class="holding-unit">دلار</span>
+            </div>
+            <span class="holding-sub" id="subUsdSell">معادل: ${fmtNum(m.usdSellableMillion, 2)} م‌ت</span>
+          </div>
+          <div class="holding-field full">
+            <label for="hGold"><span>طلای فیزیکی ۱۸ عیار</span></label>
+            <div class="holding-input-row">
+              <input id="hGold" type="number" step="0.01" inputmode="decimal" value="${b.goldGrams}" min="0" />
+              <span class="holding-unit">گرم</span>
+            </div>
+            <span class="holding-sub" id="subGold">معادل: ${fmtNum(m.goldMillion, 2)} م‌ت</span>
+          </div>
+        `;
+
+        const bindHolding = (id, key) => {
+          const inp = document.getElementById(id);
+          if (!inp) return;
+          inp.addEventListener('input', () => {
+            const v = parseFloat(inp.value);
+            if (!Number.isFinite(v)) return;
+            state.balance[key] = key === 'cashInitialMillion' ? v : Math.max(0, v);
+            saveState();
+            renderBalanceSheetOnly();
+          });
+        };
+        bindHolding('hCash', 'cashInitialMillion');
+        bindHolding('hDeposit', 'depositMillion');
+        bindHolding('hUsdEm', 'usdEmergency');
+        bindHolding('hUsdSell', 'usdSellable');
+        bindHolding('hGold', 'goldGrams');
+      }
+
       function renderBudget() {
-        const totalExpense = state.transactions
-          .filter(t => t.type === 'expense')
-          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
-        const totalIncome = state.transactions
+        syncRateInputs(null);
+        renderBalanceSheetOnly();
+        renderHoldingsEditor();
+
+        const totalNonSalaryIncome = state.transactions
           .filter(t => t.type === 'income' && t.category === 'درآمد غیرحقوق')
           .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
-        const allIncome = state.transactions
-          .filter(t => t.type === 'income')
-          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
-
-        document.getElementById('totalExpenseVal').textContent = fmtNum(totalExpense, 2) + ' م‌ت';
-        document.getElementById('totalIncomeVal').textContent = fmtNum(allIncome, 2) + ' م‌ت';
 
         const barsEl = document.getElementById('budgetBarsContainer');
         barsEl.innerHTML = BUDGET_CAPS.map(item => {
           const val = item.mode === 'goal'
-            ? totalIncome
+            ? totalNonSalaryIncome
             : state.transactions
                 .filter(t => t.type === 'expense' && t.category === item.key)
                 .reduce((s, t) => s + (Number(t.amount) || 0), 0);
@@ -1946,56 +2634,6 @@
           `;
         }).join('');
 
-        // Red lines
-        const usdTotal = Number(state.reserves.usdTotal) || 0;
-        const usdEmergency = Number(state.reserves.usdEmergency) || 3600;
-        const usdSellable = Math.max(0, usdTotal - usdEmergency);
-        const usdSafe = usdTotal >= usdEmergency;
-
-        const dep = Number(state.reserves.depositMillion) || 0;
-        const depMin = Number(state.reserves.depositMinMillion) || 3000;
-        const depSafe = dep >= depMin;
-
-        const redEl = document.getElementById('redlineContainer');
-        redEl.innerHTML = `
-          <div class="redline-card ${usdSafe ? 'ok' : 'breach'}">
-            <div class="redline-title">💵 دلار اضطراری</div>
-            <div class="redline-sub">حفظ حداقل ۳,۶۰۰ دلار · قابل فروش: <strong>${fmtNum(usdSellable)}</strong> دلار</div>
-            <div class="redline-input-row">
-              <input type="number" inputmode="numeric" id="usdTotalInput" value="${usdTotal}" min="0" />
-              <span class="redline-unit">دلار کل</span>
-            </div>
-            <span class="mini-alert ${usdSafe ? 'green' : 'red'}">${usdSafe ? '🟢 خط قرمز حفظ شده' : '🔴 کمتر از ۳,۶۰۰ دلار!'}</span>
-          </div>
-          <div class="redline-card ${depSafe ? 'ok' : 'breach'}">
-            <div class="redline-title">🏦 سپرده خط قرمز</div>
-            <div class="redline-sub">حفظ حداقل ۳ میلیارد تومان (۳,۰۰۰ م‌ت)</div>
-            <div class="redline-input-row">
-              <input type="number" inputmode="decimal" id="depositInput" value="${dep}" min="0" />
-              <span class="redline-unit">م‌ت</span>
-            </div>
-            <span class="mini-alert ${depSafe ? 'green' : 'red'}">${depSafe ? '🟢 خط قرمز حفظ شده' : '🔴 زیر ۳ میلیارد تومان!'}</span>
-          </div>
-        `;
-
-        document.getElementById('usdTotalInput').addEventListener('change', (e) => {
-          const v = parseFloat(e.target.value);
-          if (!Number.isFinite(v) || v < 0) return;
-          state.reserves.usdTotal = v;
-          saveState();
-          renderBudget();
-          showToast('موجودی دلار به‌روزرسانی شد');
-        });
-
-        document.getElementById('depositInput').addEventListener('change', (e) => {
-          const v = parseFloat(e.target.value);
-          if (!Number.isFinite(v) || v < 0) return;
-          state.reserves.depositMillion = v;
-          saveState();
-          renderBudget();
-          showToast('سپرده خط قرمز به‌روزرسانی شد');
-        });
-
         renderTransactions();
       }
 
@@ -2024,7 +2662,7 @@
               </div>
               <div class="list-row-right">
                 <span class="amount-text ${isIncome ? 'plus' : 'minus'}">${isIncome ? '+' : '−'}${fmtNum(Number(tx.amount), 2)} م‌ت</span>
-                <button type="button" class="icon-del-btn" data-del-tx="${tx.id}" title="حذف تراکنش" aria-label="حذف تراکنش">
+                <button type="button" class="icon-btn del" data-del-tx="${tx.id}" title="حذف تراکنش" aria-label="حذف تراکنش">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -2047,7 +2685,7 @@
         });
       }
 
-      // Render Tab 3: Countdown & Checklist
+      // Render Tab 3: Countdown & Editable Checklist
       function updateCountdown() {
         const now = Date.now();
         const target = new Date(TARGET_BIRTH_ISO).getTime();
@@ -2060,7 +2698,7 @@
         const mainEl = document.getElementById('countdownMain');
 
         if (diff <= 0) {
-          mainEl.innerHTML = `<span class="countdown-unit" style="font-size:24px;color:#6ee7b7;">🎉 تولد آرنیک مبارک!</span>`;
+          mainEl.innerHTML = `<span class="countdown-unit" style="font-size:22px;color:#6ee7b7;">🎉 تولد آرنیک مبارک!</span>`;
           hrsEl.textContent = '00';
           minEl.textContent = '00';
           secEl.textContent = '00';
@@ -2079,6 +2717,13 @@
         if (secEl) secEl.textContent = String(seconds).padStart(2, '0');
       }
 
+      function populateItemGroupSelect(selectedId) {
+        const sel = document.getElementById('itemGroupSelect');
+        sel.innerHTML = state.checklistGroups.map(g =>
+          `<option value="${escapeHtml(g.id)}" ${g.id === selectedId ? 'selected' : ''}>${escapeHtml(g.emoji)} ${escapeHtml(g.title)}</option>`
+        ).join('');
+      }
+
       function renderChecklist() {
         const total = state.checklist.length;
         const doneCount = state.checklist.filter(i => i.done).length;
@@ -2094,7 +2739,12 @@
         });
 
         const container = document.getElementById('checklistGroupsContainer');
-        container.innerHTML = CHECKLIST_GROUPS.map(grp => {
+        if (!state.checklistGroups.length) {
+          container.innerHTML = `<div class="card"><div class="empty-state" style="margin-top:0;">سرفصلی وجود ندارد. با دکمه «+ سرفصل جدید» اضافه کنید.</div></div>`;
+          return;
+        }
+
+        container.innerHTML = state.checklistGroups.map(grp => {
           const allItems = state.checklist.filter(i => i.group === grp.id);
           const grpDone = allItems.filter(i => i.done).length;
           const visible = allItems.filter(i => {
@@ -2103,55 +2753,77 @@
             return true;
           });
 
-          if (!visible.length && filter !== 'all') return '';
-
           return `
             <div class="check-group">
               <div class="check-group-head">
-                <h3 class="check-group-title"><span>${grp.emoji}</span><span>${escapeHtml(grp.title)}</span></h3>
-                <span class="check-group-count">${toFaDigits(grpDone)} / ${toFaDigits(allItems.length)}</span>
+                <h3 class="check-group-title">
+                  <span>${escapeHtml(grp.emoji)}</span>
+                  <span>${escapeHtml(grp.title)}</span>
+                </h3>
+                <div class="check-group-actions">
+                  <span class="check-group-count">${toFaDigits(grpDone)}/${toFaDigits(allItems.length)}</span>
+                  <button type="button" class="icon-btn edit" data-edit-group="${grp.id}" title="ویرایش نام سرفصل" aria-label="ویرایش سرفصل">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-btn del" data-del-group="${grp.id}" title="حذف سرفصل" aria-label="حذف سرفصل">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"></path>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div class="check-list">
                 ${visible.length ? visible.map(item => `
-                  <div class="check-row ${item.done ? 'done' : ''}" data-toggle-check="${item.id}" role="checkbox" aria-checked="${item.done ? 'true' : 'false'}" tabindex="0">
-                    <span class="check-box">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m20 6-11 11-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="check-text">${escapeHtml(item.text)}</span>
-                    ${item.custom ? `
-                      <button type="button" class="icon-del-btn" data-del-check="${item.id}" title="حذف" aria-label="حذف">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+                  <div class="check-row ${item.done ? 'done' : ''}" data-item-id="${item.id}">
+                    <div class="check-toggle-area" data-toggle-check="${item.id}" role="checkbox" aria-checked="${item.done ? 'true' : 'false'}" tabindex="0">
+                      <span class="check-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m20 6-11 11-5-5"></path>
+                        </svg>
+                      </span>
+                      <div class="check-content">
+                        <span class="check-text">${escapeHtml(item.text)}</span>
+                        ${item.note ? `<span class="check-note">${escapeHtml(item.note)}</span>` : ''}
+                      </div>
+                    </div>
+                    <div class="check-row-actions">
+                      <button type="button" class="icon-btn edit" data-edit-item="${item.id}" title="ویرایش مورد" aria-label="ویرایش مورد">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9"></path>
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                         </svg>
                       </button>
-                    ` : ''}
+                      <button type="button" class="icon-btn del" data-del-item="${item.id}" title="حذف مورد" aria-label="حذف مورد">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 6 6 18"></path>
+                          <path d="m6 6 12 12"></path>
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                `).join('') : `<div class="empty-state">موردی در این دسته نیست.</div>`}
+                `).join('') : `<div class="empty-state" style="margin-top:0;padding:10px;">موردی در این فیلتر نیست.</div>`}
               </div>
+              <button type="button" class="add-inline-btn" data-add-item-in="${grp.id}">+ افزودن مورد جدید</button>
             </div>
           `;
         }).join('');
 
-        if (!container.innerHTML.trim()) {
-          container.innerHTML = `<div class="card"><div class="empty-state" style="margin-top:0;">موردی با این فیلتر پیدا نشد.</div></div>`;
-        }
-
-        container.querySelectorAll('[data-toggle-check]').forEach(row => {
+        // Bind checklist toggle
+        container.querySelectorAll('[data-toggle-check]').forEach(area => {
           const toggle = () => {
-            const id = row.dataset.toggleCheck;
+            const id = area.dataset.toggleCheck;
             const item = state.checklist.find(i => i.id === id);
             if (!item) return;
             item.done = !item.done;
             saveState();
             renderChecklist();
           };
-          row.addEventListener('click', (e) => {
-            if (e.target.closest('[data-del-check]')) return;
-            toggle();
-          });
-          row.addEventListener('keydown', (e) => {
+          area.addEventListener('click', toggle);
+          area.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               toggle();
@@ -2159,10 +2831,62 @@
           });
         });
 
-        container.querySelectorAll('[data-del-check]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.delCheck;
+        // Edit group
+        container.querySelectorAll('[data-edit-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const grp = state.checklistGroups.find(g => g.id === btn.dataset.editGroup);
+            if (!grp) return;
+            editingGroupId = grp.id;
+            document.getElementById('groupModalTitle').textContent = 'ویرایش سرفصل';
+            document.getElementById('groupEmojiInput').value = grp.emoji;
+            document.getElementById('groupTitleInput').value = grp.title;
+            openModal('groupModal');
+          });
+        });
+
+        // Delete group
+        container.querySelectorAll('[data-del-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const grp = state.checklistGroups.find(g => g.id === btn.dataset.delGroup);
+            if (!grp) return;
+            deletingGroupId = grp.id;
+            const count = state.checklist.filter(i => i.group === grp.id).length;
+            document.getElementById('delGroupDesc').textContent =
+              `آیا سرفصل «${grp.title}» به همراه ${toFaDigits(count)} مورد داخل آن حذف شود؟`;
+            openModal('deleteGroupModal');
+          });
+        });
+
+        // Add item in specific group
+        container.querySelectorAll('[data-add-item-in]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            editingItemId = null;
+            document.getElementById('itemModalTitle').textContent = 'افزودن مورد جدید';
+            document.getElementById('itemTextInput').value = '';
+            document.getElementById('itemNoteInput').value = '';
+            populateItemGroupSelect(btn.dataset.addItemIn);
+            openModal('itemModal');
+          });
+        });
+
+        // Edit item
+        container.querySelectorAll('[data-edit-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.checklist.find(i => i.id === btn.dataset.editItem);
+            if (!item) return;
+            editingItemId = item.id;
+            document.getElementById('itemModalTitle').textContent = 'ویرایش مورد چک‌لیست';
+            document.getElementById('itemTextInput').value = item.text;
+            document.getElementById('itemNoteInput').value = item.note || '';
+            populateItemGroupSelect(item.group);
+            openModal('itemModal');
+          });
+        });
+
+        // Delete item
+        container.querySelectorAll('[data-del-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delItem;
             state.checklist = state.checklist.filter(i => i.id !== id);
             saveState();
             renderChecklist();
@@ -2171,11 +2895,75 @@
         });
       }
 
+      // Backup & Restore JSON
+      function downloadBackup() {
+        try {
+          const payload = JSON.stringify({
+            app: 'arnik-dashboard',
+            exportedAt: new Date().toISOString(),
+            data: state
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `arnik-backup-${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('فایل بکاپ JSON دانلود شد');
+        } catch (err) {
+          showToast('خطا در ساخت فایل بکاپ');
+        }
+      }
+
+      function restoreBackupFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const incoming = parsed && parsed.data ? parsed.data : parsed;
+            if (!incoming || typeof incoming !== 'object') {
+              showToast('فرمت فایل بکاپ معتبر نیست');
+              return;
+            }
+            state = normalizeState(incoming);
+            saveState();
+            renderEtfList();
+            renderPositions();
+            renderBudget();
+            renderChecklist();
+            switchTab(state.ui.activeTab || 'etf');
+            closeModal('backupModal');
+            showToast('اطلاعات با موفقیت بازیابی شد');
+          } catch (err) {
+            showToast('خطا در خواندن فایل JSON');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
       // Event Bindings
       function bindEvents() {
         // Bottom Tabs
         document.querySelectorAll('.tab-btn').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Market Rate Inputs (both tabs)
+        document.querySelectorAll('input[data-rate]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const key = inp.dataset.rate;
+            const val = parseFloat(inp.value);
+            if (!Number.isFinite(val) || val < 0) return;
+            state.rates[key] = val;
+            saveState();
+            syncRateInputs(inp);
+            renderBalanceSheetOnly();
+          });
         });
 
         // ETF Filters
@@ -2188,47 +2976,43 @@
         });
 
         // Reset ETF modal
-        const resetModal = document.getElementById('resetModal');
-        document.getElementById('resetEtfBtn').addEventListener('click', () => {
-          resetModal.classList.add('open');
-          resetModal.setAttribute('aria-hidden', 'false');
-        });
-        document.getElementById('cancelResetBtn').addEventListener('click', () => {
-          resetModal.classList.remove('open');
-          resetModal.setAttribute('aria-hidden', 'true');
-        });
+        document.getElementById('resetEtfBtn').addEventListener('click', () => openModal('resetModal'));
+        document.getElementById('cancelResetBtn').addEventListener('click', () => closeModal('resetModal'));
         document.getElementById('confirmResetBtn').addEventListener('click', () => {
           state.etfs = JSON.parse(JSON.stringify(DEFAULT_ETFS));
           state.ui.lastUpdated = '۲۹ آذر ۱۴۰۵';
           saveState();
-          resetModal.classList.remove('open');
-          resetModal.setAttribute('aria-hidden', 'true');
+          closeModal('resetModal');
           renderEtfList();
           renderPositions();
+          renderBalanceSheetOnly();
           showToast('قیمت‌ها به ۲۹ آذر ۱۴۰۵ بازنشانی شد');
-        });
-        resetModal.addEventListener('click', (e) => {
-          if (e.target === resetModal) {
-            resetModal.classList.remove('open');
-            resetModal.setAttribute('aria-hidden', 'true');
-          }
         });
 
         // Install Modal
-        const installModal = document.getElementById('installModal');
-        document.getElementById('openInstallBtn').addEventListener('click', () => {
-          installModal.classList.add('open');
-          installModal.setAttribute('aria-hidden', 'false');
+        document.getElementById('openInstallBtn').addEventListener('click', () => openModal('installModal'));
+        document.getElementById('closeInstallBtn').addEventListener('click', () => closeModal('installModal'));
+
+        // Backup Modal
+        document.getElementById('openBackupBtn').addEventListener('click', () => openModal('backupModal'));
+        document.getElementById('closeBackupBtn').addEventListener('click', () => closeModal('backupModal'));
+        document.getElementById('downloadBackupBtn').addEventListener('click', downloadBackup);
+        const restoreInput = document.getElementById('restoreFileInput');
+        document.getElementById('triggerRestoreBtn').addEventListener('click', () => {
+          restoreInput.value = '';
+          restoreInput.click();
         });
-        document.getElementById('closeInstallBtn').addEventListener('click', () => {
-          installModal.classList.remove('open');
-          installModal.setAttribute('aria-hidden', 'true');
+        restoreInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          restoreBackupFile(file);
         });
-        installModal.addEventListener('click', (e) => {
-          if (e.target === installModal) {
-            installModal.classList.remove('open');
-            installModal.setAttribute('aria-hidden', 'true');
-          }
+
+        // Close modals on backdrop click
+        ['installModal', 'backupModal', 'resetModal', 'groupModal', 'itemModal', 'deleteGroupModal'].forEach(mid => {
+          const el = document.getElementById(mid);
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(mid);
+          });
         });
 
         // Add Position
@@ -2253,6 +3037,7 @@
           document.getElementById('posPrice').value = '';
           document.getElementById('posUnits').value = '';
           renderPositions();
+          renderBalanceSheetOnly();
           showToast('موقعیت خرید ثبت شد');
         });
 
@@ -2323,28 +3108,91 @@
           });
         });
 
-        // Add Custom Checklist Item
-        document.getElementById('addCheckForm').addEventListener('submit', (e) => {
+        // Add New Group button
+        document.getElementById('addGroupBtn').addEventListener('click', () => {
+          editingGroupId = null;
+          document.getElementById('groupModalTitle').textContent = 'افزودن سرفصل جدید';
+          document.getElementById('groupEmojiInput').value = '📌';
+          document.getElementById('groupTitleInput').value = '';
+          openModal('groupModal');
+        });
+
+        document.getElementById('cancelGroupBtn').addEventListener('click', () => closeModal('groupModal'));
+        document.getElementById('groupForm').addEventListener('submit', (e) => {
           e.preventDefault();
-          const group = document.getElementById('newCheckGroup').value;
-          const text = document.getElementById('newCheckTitle').value.trim();
-          if (!text) return;
-          state.checklist.push({
-            id: 'c_' + Date.now(),
-            group,
-            text,
-            done: false,
-            custom: true
-          });
+          const title = document.getElementById('groupTitleInput').value.trim();
+          const emoji = document.getElementById('groupEmojiInput').value.trim() || '📌';
+          if (!title) return;
+          if (editingGroupId) {
+            const grp = state.checklistGroups.find(g => g.id === editingGroupId);
+            if (grp) {
+              grp.title = title;
+              grp.emoji = emoji;
+            }
+            showToast('سرفصل ویرایش شد');
+          } else {
+            state.checklistGroups.push({
+              id: 'g_' + Date.now(),
+              title,
+              emoji
+            });
+            showToast('سرفصل جدید اضافه شد');
+          }
           saveState();
-          document.getElementById('newCheckTitle').value = '';
+          closeModal('groupModal');
           renderChecklist();
-          showToast('مورد جدید به چک‌لیست اضافه شد');
+        });
+
+        // Delete Group confirm
+        document.getElementById('cancelDelGroupBtn').addEventListener('click', () => closeModal('deleteGroupModal'));
+        document.getElementById('confirmDelGroupBtn').addEventListener('click', () => {
+          if (deletingGroupId) {
+            state.checklistGroups = state.checklistGroups.filter(g => g.id !== deletingGroupId);
+            state.checklist = state.checklist.filter(i => i.group !== deletingGroupId);
+            deletingGroupId = null;
+            saveState();
+            renderChecklist();
+            showToast('سرفصل حذف شد');
+          }
+          closeModal('deleteGroupModal');
+        });
+
+        // Add / Edit Item Form
+        document.getElementById('cancelItemBtn').addEventListener('click', () => closeModal('itemModal'));
+        document.getElementById('itemForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = document.getElementById('itemTextInput').value.trim();
+          const note = document.getElementById('itemNoteInput').value.trim();
+          const group = document.getElementById('itemGroupSelect').value;
+          if (!text) return;
+
+          if (editingItemId) {
+            const item = state.checklist.find(i => i.id === editingItemId);
+            if (item) {
+              item.text = text;
+              item.note = note;
+              item.group = group;
+            }
+            showToast('مورد ویرایش شد');
+          } else {
+            state.checklist.push({
+              id: 'c_' + Date.now(),
+              group,
+              text,
+              note,
+              done: false
+            });
+            showToast('مورد جدید اضافه شد');
+          }
+          saveState();
+          closeModal('itemModal');
+          renderChecklist();
         });
       }
 
       function init() {
         bindEvents();
+        syncRateInputs(null);
         renderEtfList();
         renderPositions();
         renderBudget();
